@@ -122,43 +122,46 @@ const questions=[
 {q:"If you could send one text message to your January 2026 self, what would it say?",a:["Buckle up.","Don't buy that.","You're going to be fine.","We need to talk.","Cancel those plans.","You have no idea what's coming."]},
 {q:"What would you like your 2026 yearbook quote to be?",a:["Well, that was unexpected.","I did what I could with what I had.","Still fabulous. Slightly exhausted.","No regrets. A few questions.","Onward and preferably somewhere warm.","To be continued..."]}
 ];
+const openingNames=["THE YEAR OF THE UNEXPECTED","THE GREAT RESET EDITION","THE BEAUTIFULLY UNSCRIPTED EDITION","THE STAYING ON TRACK EDITION","THE LOW-POWER MODE EDITION","THE UNPLANNED ADVENTURE EDITION","THE SELF-PRIORITY EDITION","THE STILL-HERE-AND-FABULOUS EDITION"];
+const openingLines=[["WELL, THAT HAPPENED.","AND YOU HANDLED IT."],["LESS PEOPLE-PLEASING.","MORE DOING WHAT YOU WANT."],["2026 WAS A LOT.","AND YOU WERE A LOT TO HANDLE."],["YOU GOT KNOCKED OFF COURSE.","YOU FOUND YOUR WAY BACK."],["YOUR ENERGY HAD TERMS AND CONDITIONS.","FAIR ENOUGH."],["NO MAP. QUESTIONABLE DIRECTIONS.","YOU MADE IT A STORY."],["LESS WAITING FOR PERMISSION.","MORE MAKING THE CALL."],["A FEW QUESTIONABLE MOMENTS.","AN EXCELLENT ATTITUDE."]];
 const personalities=[
 ["THE PLOT TWIST PRO","You had a plan. Then 2026 happened.","You adapted, improvised, and somehow made it to the end of the year with a story to tell."],
 ["THE BOUNDARY BOSS","Your tolerance for nonsense has left the building.","You learned that not everything deserves your time, energy, or response."],
 ["THE BEAUTIFUL CHAOS","Was there a plan? Technically, yes.","You embraced the unexpected, lost a few things along the way, and kept things interesting."],
-["THE COMEBACK CLUB","You bent. You adapted. You kept going.","This year tested you, but it didn't get the last word."],
-["THE LOW-BATTERY LEGEND","Currently accepting texts, not phone calls.","You discovered the beauty of protecting your energy and declining invitations without writing a dissertation."],
-["THE OVERTHINKING OLYMPIAN","You considered every possibility. Twice.","Your brain ran a full-service research department, even when nobody requested one."],
+["THE COMEBACK CLUB","You veered off course. You adapted. You kept going.","This year tested you, but it didn't get the last word."],
+["THE SELECTIVE SOCIALITE","Your social calendar has a screening process. Not everyone makes the guest list."],
+["THE MASTER OF THE DETOUR","You rarely got from A to B the way you expected. You changed course, figured things out as you went, and discovered that a few unexpected turns made for a pretty good story."],
 ["THE UNBOTHERED ERA","Less explaining. More living.","You started caring a little less about what everyone else thought—and a lot more about what you wanted."],
-["THE STILL FABULOUS EDITION","A few questionable moments. An excellent attitude.","You found ways to enjoy the year, even when it didn't exactly cooperate."]
+["THE UNSTOPPABLE QUEEN","A few questionable moments. An excellent attitude.","You found ways to enjoy the year, even when it didn't exactly cooperate."]
 ];
 const awards=[
 ["THE BEAUTIFUL CHAOS CHAMPION","For making it up as you went along—and somehow making it work."],
-["THE KEEP-GOING TROPHY","You took a few hits, found your footing, and kept moving forward."],
 ["THE PROFESSIONAL PLATE SPINNER","Running on iced coffee and optimism. You adapted. You kept going."],
-["THE SELECTIVE SOCIALITE","Your social calendar has a screening process. Not everyone makes the guest list."],
-["CHIEF CHAOS COORDINATOR CZAR","Kept all 37 mental tabs open without crashing (mostly) and still remembered everyone's birthdays."],
-["THE QUIETLY UNSTOPPABLE QUEEN","Made big moves behind the scenes without announcing a single step until it was already done."],
-["THE NO-IS-A-COMPLETE-SENTENCE MEDAL","Discovered that 'no' is a complete sentence. Used it accordingly."],
-["THE OVERTHINKING OLYMPIAN","Reviewed every possible outcome, including several that had absolutely no chance of happening."],
+["MENTAL LOAD COMMANDER","Kept all 37 mental tabs open without crashing (mostly) and still remembered everyone's birthdays."],
+["THE MVP OF FIGURING IT OUT","Made the best of what you had, even when the year forgot to provide instructions."],
+["THE LOW-BATTERY LEGEND","Currently accepting texts, not phone calls.","You discovered the beauty of protecting your energy and declining invitations without writing a dissertation."],
+["THE WRONG-TURN-TO-RIGHT-PLACE AWARD","For making unexpected detours, questionable decisions, and last-minute pivots look like they were all part of the plan."],
 ["THE GIVE-A-DAMN GRANDMASTER","Officially out of patience for things that simply do not deserve it."],
-["THE MAIN CHARACTER MVP","Stopped waiting for permission and started making yourself a priority."],
-["THE MVP OF FIGURING IT OUT","Made the best of what you had, even when the year forgot to provide instructions."]
+["THE MAIN CHARACTER MVP","Stopped waiting for permission and started making yourself a priority."]
 ];
 const forecasts=[
-["78% CHANCE OF CHOOSING YOURSELF","The odds are looking good. The other 22% is still working on it."],
+["MORE FUN. FEWER OBLIGATIONS.","A little more room for the things you actually enjoy."],
 ["FEWER BROWSER TABS, FIRMER BOUNDARIES","Less mental clutter. More clarity about what deserves your attention."],
-["PROTECTING YOUR PEACE LIKE IT'S A VIP PASS","Access is limited. The guest list is getting shorter."],
-["TURNING 'WHAT IF' INTO 'WATCH THIS'","Less second-guessing. More doing."],
-["THRIVING ON YOUR OWN TERMS—NO PERMISSION NEEDED","Your life. Your rules. Your timeline."],
 ["STILL OPENING 37 TABS, JUST CLOSING THEM FASTER","Personal growth doesn't mean abandoning your personality."],
 ["SUSPICIOUSLY ORGANIZED BY Q2, DELIGHTFULLY HUMAN BY Q4","A little more organized, a lot more comfortable with imperfection."],
-["ARCHIVING YOUR INBOX INSTEAD OF READING IT","Some things are better left unopened."],
 ["MASTERING THE ART OF THE STRATEGIC NAP","It's a non-negotiable."],
-["LESS EXPLAINING. MORE LIVING.","You don't owe everyone a footnote."],
-["MORE FUN. FEWER OBLIGATIONS.","A little more room for the things you actually enjoy."],
-["YOUR COMEBACK IS LOADING","Keep going. There's more ahead."],
-["THE BEST IS STILL UNWRITTEN","There's plenty of story left to tell."]
+["THE BEST IS STILL UNWRITTEN","There's plenty of story left to tell."],
+["78% CHANCE OF CHOOSING YOURSELF","The odds are looking good. The other 22% is still working on it."],
+["THRIVING ON YOUR OWN TERMS—NO PERMISSION NEEDED","Your life. Your rules. Your timeline."]
+];
+const statistics=[
+{value:"Retired",label:"GIVE-A-DAMN LEVEL",group:"give"},{value:"On vacation",label:"GIVE-A-DAMN LEVEL",group:"give"},{value:"X remaining",label:"I GIVE-A-DAMNS",group:"give"},
+{value:"∞",label:"PLOT TWISTS SURVIVED",group:"plot"},{value:"Low power mode",label:"SOCIAL BATTERY",group:"social"},{value:"Too many to count",label:"3 A.M. WAKEUPS",group:"wakeups"},{value:"12",label:"NIGHT-SWEAT SHEET CHANGES",group:"sweats"},{value:"Under construction",label:"PERSONAL GROWTH",group:"growth"},{value:"Next of kin",label:"GOOGLE DEPENDENCE",group:"google"},
+{value:"2%",label:"PATIENCE REMAINING",group:"patience"},{value:"17%",label:"PATIENCE REMAINING",group:"patience"},{value:"46%",label:"PATIENCE REMAINING",group:"patience"},{value:"Surprisingly intact",label:"PATIENCE REMAINING",group:"patience"},
+{value:"37",label:"MENTAL TABS OPEN",group:"tabs"},{value:"86",label:"MENTAL TABS OPEN",group:"tabs"},{value:"Too many to count",label:"MENTAL TABS OPEN",group:"tabs"}
+];
+const achievements=[
+{text:"100% committed to figuring it out eventually.",group:"adaptability"},{text:"12% social battery. 100% ready to go home.",group:"social"},{text:"Still showing up: undefeated.",group:"perseverance"},{text:"Kept 37 mental tabs open. Closed approximately 2.",group:"mental"},{text:"Successfully turned a minor inconvenience into a full research project.",group:"research"},{text:"Achieved expert-level proficiency in looking for things already in hand.",group:"mishaps"},{text:"Maintained a 100% commitment to asking “Is this normal?”",group:"curiosity"},{text:"Made it through another year without a user manual.",group:"adaptability"},{text:"Demonstrated exceptional ability to cancel plans and feel immediately better.",group:"social"},{text:"Survived several situations that were not in the original itinerary.",group:"detours"},{text:"Continued functioning despite multiple low-battery warnings.",group:"energy"}
 ];
 const $=id=>document.getElementById(id);
 let answers=Array(10).fill(null),sessionId="",resultSlides=[],slideIndex=0,finalResults={};
