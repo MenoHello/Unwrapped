@@ -63,26 +63,26 @@ main{width:min(100% - 36px,850px);margin:auto;flex:1;display:flex;align-items:ce
 .result-slide.stats{display:block;min-height:390px}.result-slide.stats h2{font-size:clamp(30px,5vw,48px);margin-bottom:24px}
 .stats-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
 .stat-tile{min-height:116px;border:1px solid rgba(107,63,160,.28);border-radius:15px;background:rgba(255,253,252,.88);padding:15px;display:flex;flex-direction:column;justify-content:space-between}
-.stat-value{font-size:clamp(22px,4vw,34px);font-weight:900;letter-spacing:-.05em;color:var(--berry);line-height:1.1;overflow-wrap:anywhere}.stat-label{font-size:10px;line-height:1.4;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#513b58}
+.stat-value{font-size:clamp(17px,2.5vw,24px);font-weight:900;letter-spacing:-.035em;color:var(--berry);line-height:1.12;overflow-wrap:anywhere}.stat-label{font-size:10px;line-height:1.4;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#513b58}
 .achievement-strip{position:relative;z-index:1;margin-top:15px;padding:14px 16px;border-radius:14px;background:#eee5f1;border:1px solid #cdb8d6}.achievement-strip h3{margin:0 0 9px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#59336d}
-.achievement-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:0;padding:0;list-style:none}.achievement-list li{font-size:11px;line-height:1.45;color:#514852}
+.achievement-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0;padding:0;list-style:none}.achievement-list li{font-size:11px;line-height:1.45;color:#514852;background:#fffdfc;border:1px solid #d8c4df;border-radius:12px;padding:12px;min-height:86px}
 .result-slide .big-stat{font-size:clamp(54px,10vw,100px);font-weight:900;letter-spacing:-.08em;color:var(--berry);line-height:1}
 .slide-nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
 .slide-count{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.share-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,340px);gap:32px;align-items:center}
+.share-layout{display:flex;flex-direction:column;align-items:center;gap:18px;max-width:760px;margin:0 auto}.share-copy{text-align:center;width:100%}.share-copy h2{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.045em;text-transform:uppercase;margin:0 0 14px}.share-card{width:min(100%,520px);max-width:520px;margin:0 auto;aspect-ratio:9/14}.share-link{font-size:12px;color:var(--berry);overflow-wrap:anywhere;margin:12px 0}.share-actions{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap}
 .share-copy h2{font-size:clamp(36px,6vw,58px);line-height:1;letter-spacing:-.06em;text-transform:uppercase;margin:0 0 18px}
 .share-copy p{color:var(--muted);font-size:14px;line-height:1.8}
-.share-card{aspect-ratio:8/13;border-radius:18px;overflow:hidden;box-shadow:0 18px 45px rgba(62,36,52,.14);background:var(--peach)}
+.share-card{aspect-ratio:9/14;border-radius:18px;overflow:hidden;box-shadow:0 18px 45px rgba(62,36,52,.14);background:var(--peach)}
 .share-card canvas{width:100%;height:100%;display:block}
 .footer{padding:10px 18px 18px;text-align:center;color:#968b94;font-size:10px;letter-spacing:.06em}
 .footer strong{color:var(--berry)}
-.app:before{display:block}@media(max-width:650px){.hero-stamp{right:4%;top:14%;width:112px;height:112px;font-size:10px}.options{grid-template-columns:1fr}.option{min-height:62px}.share-layout{grid-template-columns:1fr}.share-card{max-width:320px;margin:0 auto}.topbar{padding:16px 0}main{padding:20px 0 20px}.result-slide{min-height:360px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.achievement-list{grid-template-columns:1fr}}
+.app:before{display:block}.award-emoji{font-size:38px;line-height:1}.award-tile{align-items:center;justify-content:center;gap:8px;background:#f1e7f4}.share-card canvas{width:100%;height:100%;display:block}@media(max-width:650px){.hero-stamp{right:4%;top:14%;width:112px;height:112px;font-size:10px}.options{grid-template-columns:1fr}.option{min-height:62px}.share-layout{display:flex;flex-direction:column}.share-card{max-width:100%;margin:0 auto}.achievement-list{grid-template-columns:1fr}.topbar{padding:16px 0}main{padding:20px 0 20px}.result-slide{min-height:360px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.achievement-list{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
-<header class="topbar"><a class="brand" href="https://www.menohello.com/" aria-label="MenoHello home" style="text-decoration:none;color:inherit">Meno<span>Hello</span></a><div class="edition-tag">The 2026 year-end edition</div></header>
+<header class="topbar"><a class="brand" target="_blank" rel="noopener noreferrer" href="https://www.menohello.com/" aria-label="MenoHello home" style="text-decoration:none;color:inherit">Meno<span>Hello</span></a><div class="edition-tag">The 2026 year-end edition</div></header>
 <main>
 <section class="screen active" id="welcome">
 <div class="hero">
@@ -101,12 +101,13 @@ main{width:min(100% - 36px,850px);margin:auto;flex:1;display:flex;align-items:ce
 </section>
 <section class="screen" id="results">
 <div class="result-slide" id="resultCard"><p class="kicker" id="resultKicker"></p><h2 id="resultTitle"></h2><div id="resultText"></div></div>
-<div class="slide-nav"><button class="text-btn" id="resultBack">← Back</button><span class="slide-count" id="slideCount">01 / 06</span><button class="btn" id="resultNext">Next</button></div>
+<div class="slide-nav"><button class="text-btn" id="resultBack">← Back</button><span class="slide-count" id="slideCount" style="display:none"></span><button class="btn" id="resultNext">Next</button></div>
 </section>
 <section class="screen" id="share">
 <div class="share-layout">
-<div class="share-copy"><p class="kicker">That's a wrap · 06 / 06</p><h2>Your year.<br>Your story.<br>Unwrapped.</h2><p>Your 2026 Unwrapped is ready. Save a keepsake card or share the link so someone else can unwrap their year too.</p><div class="btn-row"><button class="btn" id="downloadBtn">Save my card</button><button class="btn secondary" id="shareBtn">Share</button></div><p class="note" id="shareNote">Share the MenoHello Unwrapped link. Your personal results stay on this screen; the link preview will show the MenoHello experience.</p><button class="text-btn" id="restartBtn">Start over ↻</button></div>
-<div class="share-card"><canvas id="shareCanvas" width="800" height="1300"></canvas></div>
+<div class="share-copy"><p class="kicker">That's a wrap</p><h2>Your year. Your story. Unwrapped.</h2></div>
+<div class="share-card"><canvas id="shareCanvas" width="900" height="1400"></canvas></div>
+<div class="share-actions"><button class="btn" id="shareBtn">Share</button><a class="share-link" href="https://www.menohello.com/unwrapped" target="_blank" rel="noopener noreferrer">www.menohello.com/unwrapped</a><button class="text-btn" id="restartBtn">Start over ↻</button></div>
 </div>
 </section>
 </main>
@@ -162,7 +163,7 @@ const forecasts=[
 ];
 const statistics=[
 {value:"Retired",label:"GIVE-A-DAMN LEVEL",group:"give"},{value:"On vacation",label:"GIVE-A-DAMN LEVEL",group:"give"},{value:"X remaining",label:"I GIVE-A-DAMNS",group:"give"},
-{value:"∞",label:"PLOT TWISTS SURVIVED",group:"plot"},{value:"Low power mode",label:"SOCIAL BATTERY",group:"social"},{value:"Too many to count",label:"3 A.M. WAKEUPS",group:"wakeups"},{value:"12",label:"NIGHT-SWEAT SHEET CHANGES",group:"sweats"},{value:"Under construction",label:"PERSONAL GROWTH",group:"growth"},{value:"Next of kin",label:"GOOGLE DEPENDENCE",group:"google"},
+{value:"∞",label:"PLOT TWISTS SURVIVED",group:"plot"},{value:"Low power mode",label:"SOCIAL BATTERY",group:"social"},{value:"Too many to count",label:"3 A.M. WAKEUPS",group:"wakeups"},{value:"12",label:"NIGHT-SWEAT SHEET CHANGES",group:"sweats"},{value:"In progress (please hold)",label:"PERSONAL GROWTH",group:"growth"},{value:"Next of kin",label:"GOOGLE DEPENDENCE",group:"google"},
 {value:"2%",label:"PATIENCE REMAINING",group:"patience"},{value:"17%",label:"PATIENCE REMAINING",group:"patience"},{value:"46%",label:"PATIENCE REMAINING",group:"patience"},{value:"Surprisingly intact",label:"PATIENCE REMAINING",group:"patience"},
 {value:"37",label:"MENTAL TABS OPEN",group:"tabs"},{value:"86",label:"MENTAL TABS OPEN",group:"tabs"},{value:"Too many to count",label:"MENTAL TABS OPEN",group:"tabs"}
 ];
@@ -208,54 +209,51 @@ a.forEach((v,i)=>payload["q"+(i+1)]=questions[i].a[v]);
 payload.personalityType=finalResults.personality[0];payload.award=finalResults.award[0];payload.achievementStats=selectedStats.map(x=>x.value+" — "+x.label).join(" | ")+"; "+selectedAchievements.map(x=>x.text).join(" | ");payload.yearbookQuote=finalResults.quote;payload.forecast=finalResults.forecast[0];
 track(payload);slideIndex=0;renderSlide();show("results");
 }
-function renderSlide(){const s=resultSlides[slideIndex];$("resultCard").className="result-slide "+s.kind;$("resultKicker").textContent=s.kicker;$("resultTitle").textContent=s.title;const el=$("resultText");el.innerHTML="";if(s.stats){const grid=document.createElement("div");grid.className="stats-grid";s.stats.forEach(stat=>{const tile=document.createElement("div");tile.className="stat-tile";const v=document.createElement("div");v.className="stat-value";v.textContent=stat.value;const l=document.createElement("div");l.className="stat-label";l.textContent=stat.label;tile.append(v,l);grid.appendChild(tile);});el.appendChild(grid);const box=document.createElement("div");box.className="achievement-strip";const h=document.createElement("h3");h.textContent="YOUR UNOFFICIAL 2026 ACHIEVEMENTS";const ul=document.createElement("ul");ul.className="achievement-list";s.achievements.forEach(a=>{const li=document.createElement("li");li.textContent=a.text;ul.appendChild(li);});box.append(h,ul);el.appendChild(box);}else{el.textContent=s.text;}$("slideCount").textContent=String(slideIndex+1).padStart(2,"0")+" / 06";$("resultBack").style.visibility=slideIndex===0?"hidden":"visible";$("resultNext").textContent=slideIndex===resultSlides.length-1?"Create my share card":"Next";}
+function renderSlide(){const s=resultSlides[slideIndex];$("resultCard").className="result-slide "+s.kind;$("resultKicker").textContent=s.kicker;$("resultTitle").textContent=s.title;const el=$("resultText");el.innerHTML="";if(s.stats){const grid=document.createElement("div");grid.className="stats-grid";s.stats.forEach(stat=>{const tile=document.createElement("div");tile.className="stat-tile";const v=document.createElement("div");v.className="stat-value";v.textContent=stat.value;const l=document.createElement("div");l.className="stat-label";l.textContent=stat.label;tile.append(v,l);grid.appendChild(tile);});const trophy=document.createElement("div");trophy.className="stat-tile award-tile";trophy.innerHTML="<span class=\"award-emoji\">🏆</span><span class=\"stat-label\">UNOFFICIAL AWARDS</span>";grid.appendChild(trophy);el.appendChild(grid);const box=document.createElement("div");box.className="achievement-strip";const h=document.createElement("h3");h.textContent="YOUR UNOFFICIAL 2026 ACHIEVEMENTS";const ul=document.createElement("ul");ul.className="achievement-list";s.achievements.forEach(a=>{const li=document.createElement("li");li.textContent=a.text;ul.appendChild(li);});box.append(h,ul);el.appendChild(box);}else{el.textContent=s.text;}$("slideCount").textContent="";$("resultBack").style.visibility=slideIndex===0?"hidden":"visible";$("resultNext").textContent=slideIndex===resultSlides.length-1?"See my 2026 summary":"Next";}
 $("resultBack").addEventListener("click",()=>{if(slideIndex>0){slideIndex--;renderSlide();}});
 $("resultNext").addEventListener("click",()=>{if(slideIndex<resultSlides.length-1){slideIndex++;renderSlide();}else{drawShareCard();show("share");}});
 function drawShareCard(){
-const c=$("shareCanvas"),ctx=c.getContext("2d");c.width=900;c.height=1300;
+const c=$("shareCanvas"),ctx=c.getContext("2d");c.width=900;c.height=1400;
 const card=(x,y,w,h,r,color,stroke)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=color;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}};
 const write=(v,x,y,font,color,width,line=28)=>{ctx.font=font;ctx.fillStyle=color;wrapText(ctx,v,x,y,width,line);};
 ctx.fillStyle="#fffdfc";ctx.fillRect(0,0,900,1300);
-ctx.fillStyle="#844e93";ctx.beginPath();ctx.arc(850,15,170,0,Math.PI*2);ctx.fill();
+ctx.fillStyle="#b69ac2";ctx.beginPath();ctx.arc(850,15,170,0,Math.PI*2);ctx.fill();
 ctx.fillStyle="#ffe9e5";ctx.beginPath();ctx.arc(20,1290,160,0,Math.PI*2);ctx.fill();
 write("MENOHELLO  /  2026",55,65,"800 20px Poppins,Arial","#844e93",780,26);
 card(45,100,810,190,24,"#844e93");
 write("2026 UNWRAPPED",75,145,"800 17px Poppins,Arial","#ffe9e5",740,24);
-write(finalResults.opening,75,202,"900 42px Poppins,Arial","#ffffff",740,48);
-write(finalResults.openingLine,75,250,"600 18px Poppins,Arial","#ffe9e5",740,25);
+write(finalResults.opening,75,202,"900 46px Poppins,Arial","#ffffff",740,52);
+write(finalResults.openingLine,75,250,"600 20px Poppins,Arial","#ffe9e5",740,27);
 card(45,315,395,220,20,"#ffe9e5","#d7a4b1");
 write("YOUR PERSONALITY",70,355,"800 14px Poppins,Arial","#844e93",345,20);
 write(finalResults.personality[0],70,405,"900 27px Poppins,Arial","#51305f",345,32);
-write(finalResults.personality[1],70,475,"600 16px Poppins,Arial","#514852",345,22);
+write(finalResults.personality[1],70,475,"600 19px Poppins,Arial","#514852",345,25);
 card(460,315,395,220,20,"#e9dcfa","#b69ac2");
 write("YOUR UNOFFICIAL AWARD",485,355,"800 14px Poppins,Arial","#6b3fa0",345,20);
 write(finalResults.award[0],485,405,"900 25px Poppins,Arial","#51305f",345,31);
-write(finalResults.award[1],485,475,"500 15px Poppins,Arial","#514852",345,21);
+write(finalResults.award[1],485,475,"500 18px Poppins,Arial","#514852",345,24);
 card(45,560,810,150,20,"#f8d9e8","#d7a0ae");
 write("YOUR 2027 FORECAST",72,600,"800 14px Poppins,Arial","#844e93",750,20);
 write(finalResults.forecast[0],72,650,"900 30px Poppins,Arial","#51305f",750,36);
 write(finalResults.forecast[1],72,685,"500 15px Poppins,Arial","#514852",750,20);
 card(45,735,390,245,20,"#33203e");
 write("QUESTIONABLE STATISTICS",70,775,"800 14px Poppins,Arial","#ffd2cb",340,20);
-finalResults.stats.slice(0,2).forEach((st,i)=>{const y=835+i*88;write(st.value,70,y,"900 34px Poppins,Arial","#ffffff",340,38);write(st.label,70,y+25,"800 11px Poppins,Arial","#ffd2cb",340,16);});
+finalResults.stats.slice(0,2).forEach((st,i)=>{const y=835+i*88;write(st.value,70,y,"900 30px Poppins,Arial","#ffffff",340,35);write(st.label,70,y+25,"800 11px Poppins,Arial","#ffd2cb",340,16);});
 card(460,735,395,245,20,"#fff0e9","#e6c5ce");
 write("UNOFFICIAL ACHIEVEMENTS",485,775,"800 14px Poppins,Arial","#844e93",345,20);
-write(finalResults.achievements[0].text,485,825,"600 16px Poppins,Arial","#514852",345,23);
+write(finalResults.achievements[0].text,485,825,"600 19px Poppins,Arial","#514852",345,26);
 write(finalResults.achievements[1].text,485,900,"600 16px Poppins,Arial","#514852",345,23);
 card(45,1005,810,125,20,"#eee5f1","#b69ac2");
 write("YOUR 2026 YEARBOOK QUOTE",72,1045,"800 14px Poppins,Arial","#6b3fa0",750,20);
-write("“"+finalResults.quote+"”",72,1095,"800 28px Poppins,Arial","#51305f",750,34);
-write("MENOHELLO.COM  ·  UNWRAP YOUR 2026",55,1195,"800 17px Poppins,Arial","#844e93",780,24);
+write("“"+finalResults.quote+"”",72,1095,"800 34px Poppins,Arial","#51305f",750,40);
+write("MENOHELLO.COM  ·  UNWRAP YOUR 2026",55,1235,"800 19px Poppins,Arial","#844e93",780,27);
 }
 function wrapText(ctx,text,x,y,maxWidth,lineHeight){const words=text.split(" ");let line="";for(let n=0;n<words.length;n++){const test=line+words[n]+" ";if(ctx.measureText(test).width>maxWidth&&n>0){ctx.fillText(line,x,y);line=words[n]+" ";y+=lineHeight;}else line=test;}ctx.fillText(line,x,y);}
-$("downloadBtn").addEventListener("click",()=>{const a=document.createElement("a");a.download="MenoHello-2026-Unwrapped.png";a.href=$("shareCanvas").toDataURL("image/png");a.click();});
+
 $("shareBtn").addEventListener("click",async()=>{
-const note=$("shareNote"),shareUrl="https://www.menohello.com/unwrapped";
+const shareUrl="https://www.menohello.com/unwrapped";
 const invite="Check out my 2026 Unwrapped year-end review!\n\nNow it's your turn. Unwrap your 2026:\n"+shareUrl;
-if(navigator.clipboard&&navigator.clipboard.writeText){
-try{await navigator.clipboard.writeText(invite);note.textContent="Your invitation and Unwrapped link have been copied. Paste them into a message or post; the MenoHello preview image will appear where link previews are supported.";}
-catch(e){note.textContent="Copy this link to invite someone to unwrap their year: "+shareUrl;}
-}else{note.textContent="Copy this invitation and link to share: "+invite;}
+if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(invite);$("shareBtn").textContent="Link copied!";}catch(e){$("shareBtn").textContent="Copy link: "+shareUrl;}}else{$("shareBtn").textContent="Copy link: "+shareUrl;}
 });
 $("restartBtn").addEventListener("click",()=>{show("welcome");});
 })();
