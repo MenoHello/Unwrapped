@@ -59,14 +59,14 @@ main{width:min(100% - 36px,850px);margin:auto;flex:1;display:flex;align-items:ce
 .result-slide.white{background:#fff;border:1px solid var(--line)}
 .result-slide .kicker{position:relative;z-index:1}
 .result-slide h2{position:relative;z-index:1;font-size:clamp(36px,6.5vw,68px);line-height:1.08;letter-spacing:-.035em;text-transform:uppercase;margin:0 0 22px;max-width:650px;overflow-wrap:break-word}
-.result-slide p{position:relative;z-index:1;font-size:15px;line-height:1.8;max-width:550px;margin:0;color:#514852}
+.result-slide p{position:relative;z-index:1;font-size:15px;line-height:1.8;max-width:550px;margin:0;color:#514852}.result-slide.stats p{white-space:pre-line;font-size:13px;line-height:1.65;max-width:650px}
 .result-slide .big-stat{font-size:clamp(54px,10vw,100px);font-weight:900;letter-spacing:-.08em;color:var(--berry);line-height:1}
 .slide-nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
 .slide-count{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .share-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,340px);gap:32px;align-items:center}
 .share-copy h2{font-size:clamp(36px,6vw,58px);line-height:1;letter-spacing:-.06em;text-transform:uppercase;margin:0 0 18px}
 .share-copy p{color:var(--muted);font-size:14px;line-height:1.8}
-.share-card{aspect-ratio:4/5;border-radius:18px;overflow:hidden;box-shadow:0 18px 45px rgba(62,36,52,.14);background:var(--peach)}
+.share-card{aspect-ratio:8/13;border-radius:18px;overflow:hidden;box-shadow:0 18px 45px rgba(62,36,52,.14);background:var(--peach)}
 .share-card canvas{width:100%;height:100%;display:block}
 .footer{padding:16px 18px 34px;text-align:center;color:#968b94;font-size:10px;letter-spacing:.06em}
 .footer strong{color:var(--berry)}
@@ -100,7 +100,7 @@ main{width:min(100% - 36px,850px);margin:auto;flex:1;display:flex;align-items:ce
 <section class="screen" id="share">
 <div class="share-layout">
 <div class="share-copy"><p class="kicker">That's a wrap</p><h2>Your year.<br>Your story.<br>Unwrapped.</h2><p>Your 2026 Unwrapped is ready. Save your card or share the experience with someone who also deserves a year-end debrief.</p><div class="btn-row"><button class="btn" id="downloadBtn">Save my card</button><button class="btn secondary" id="shareBtn">Share</button></div><p class="note" id="shareNote">Share your card and invite someone to make their own. Your answers stay anonymous.</p><button class="text-btn" id="restartBtn">Start over ↻</button></div>
-<div class="share-card"><canvas id="shareCanvas" width="800" height="1000"></canvas></div>
+<div class="share-card"><canvas id="shareCanvas" width="800" height="1300"></canvas></div>
 </div>
 </section>
 </main>
@@ -228,7 +228,7 @@ resultSlides=[
 {kind:"peach",kicker:"YOUR 2026 OPENING CREDITS",title:opening[0],text:opening[1]},
 {kind:"purple",kicker:"YOUR YEAR-END PERSONALITY",title:finalResults.personality[0],text:finalResults.personality[1]+" "+finalResults.personality[2]},
 {kind:"berry",kicker:"YOUR VERY OFFICIAL (NOT OFFICIAL) AWARD",title:finalResults.award[0],text:finalResults.award[1]},
-{kind:"white",kicker:"THE QUESTIONABLE STATISTICS DEPARTMENT",title:"YOUR YEAR IN NUMBERS",text:finalResults.stats+" Entirely unofficial statistics. Calculated using questionable science and your answers."},
+{kind:"white stats",kicker:"THE QUESTIONABLE STATISTICS DEPARTMENT",title:"YOUR YEAR IN NUMBERS",text:"3%   Patience remaining\n847   Things overthought\n0   FOMO remaining\n∞   Plot twists survived\n\nYOUR UNOFFICIAL 2026 ACHIEVEMENTS\n• 100% committed to figuring it out eventually.\n• 12% social battery. 100% ready to go home.\n• Still showing up: undefeated.\n\nEntirely unofficial statistics. Calculated using questionable science and your answers."},
 {kind:"peach",kicker:"YOUR 2026 YEARBOOK QUOTE",title:"“"+finalResults.quote+"”",text:"And that's the line we're putting under your picture."},
 {kind:"purple",kicker:"A COMPLETELY UNOFFICIAL 2027 FORECAST",title:finalResults.forecast[0],text:finalResults.forecast[1]}
 ];
@@ -241,22 +241,25 @@ function renderSlide(){const s=resultSlides[slideIndex];$("resultCard").classNam
 $("resultBack").addEventListener("click",()=>{if(slideIndex>0){slideIndex--;renderSlide();}});
 $("resultNext").addEventListener("click",()=>{if(slideIndex<5){slideIndex++;renderSlide();}else{drawShareCard();show("share");}});
 function drawShareCard(){
-const c=$("shareCanvas"),ctx=c.getContext("2d");ctx.fillStyle="#ffe9e5";ctx.fillRect(0,0,800,1000);
-ctx.fillStyle="#844e93";ctx.beginPath();ctx.arc(760,70,240,0,Math.PI*2);ctx.fill();
-ctx.fillStyle="#fffdfc";ctx.beginPath();ctx.arc(760,70,180,0,Math.PI*2);ctx.fill();
+const c=$("shareCanvas"),ctx=c.getContext("2d");ctx.fillStyle="#ffe9e5";ctx.fillRect(0,0,800,1300);
+ctx.fillStyle="#c03558";ctx.fillRect(0,0,800,18);
 ctx.fillStyle="#c03558";ctx.font="800 24px Poppins,Arial";ctx.fillText("MENOHELLO  /  2026",64,90);
-ctx.fillStyle="#28212b";ctx.font="900 76px Poppins,Arial";ctx.fillText("2026",58,220);
+ctx.fillStyle="#28212b";ctx.font="900 82px Poppins,Arial";ctx.fillText("2026",58,220);
 ctx.fillStyle="#c03558";ctx.font="900 92px Poppins,Arial";ctx.fillText("UNWRAPPED",58,315);
-ctx.fillStyle="#fffdfc";ctx.fillRect(48,365,704,500);
-ctx.fillStyle="#c03558";ctx.font="800 18px Poppins,Arial";ctx.fillText("YOUR YEAR-END PERSONALITY",78,410);
-ctx.fillStyle="#28212b";ctx.font="900 37px Poppins,Arial";wrapText(ctx,finalResults.personality[0],78,465,640,46);
-ctx.fillStyle="#514852";ctx.font="500 19px Poppins,Arial";wrapText(ctx,finalResults.personality[1]+" "+finalResults.personality[2],78,520,630,30);
-ctx.fillStyle="#c03558";ctx.font="800 18px Poppins,Arial";ctx.fillText("YOUR VERY UNOFFICIAL AWARD",78,635);
-ctx.fillStyle="#28212b";ctx.font="800 27px Poppins,Arial";wrapText(ctx,finalResults.award[0],78,680,630,36);
-ctx.fillStyle="#514852";ctx.font="500 18px Poppins,Arial";wrapText(ctx,finalResults.award[1],78,725,630,28);
-ctx.fillStyle="#844e93";ctx.font="800 17px Poppins,Arial";ctx.fillText("YOUR 2026 YEARBOOK QUOTE",64,915);
-ctx.fillStyle="#28212b";ctx.font="700 23px Poppins,Arial";wrapText(ctx,"“"+finalResults.quote+"”",64,955,650,30);
-ctx.fillStyle="#844e93";ctx.font="700 16px Poppins,Arial";ctx.fillText("menohello.com · Take your own Unwrapped",64,985);
+ctx.fillStyle="#fffdfc";ctx.fillRect(48,365,704,850);
+ctx.fillStyle="#c03558";ctx.font="800 18px Poppins,Arial";ctx.fillText("YOUR YEAR-END PERSONALITY",78,415);
+ctx.fillStyle="#28212b";ctx.font="900 36px Poppins,Arial";wrapText(ctx,finalResults.personality[0],78,465,640,44);
+ctx.fillStyle="#844e93";ctx.font="700 21px Poppins,Arial";wrapText(ctx,finalResults.personality[1],78,535,630,29);
+ctx.fillStyle="#514852";ctx.font="500 18px Poppins,Arial";wrapText(ctx,finalResults.personality[2],78,590,630,27);
+ctx.fillStyle="#c03558";ctx.font="800 18px Poppins,Arial";ctx.fillText("YOUR VERY UNOFFICIAL AWARD",78,710);
+ctx.fillStyle="#28212b";ctx.font="800 29px Poppins,Arial";wrapText(ctx,finalResults.award[0],78,760,630,36);
+ctx.fillStyle="#514852";ctx.font="500 18px Poppins,Arial";wrapText(ctx,finalResults.award[1],78,820,630,27);
+ctx.fillStyle="#844e93";ctx.font="800 17px Poppins,Arial";ctx.fillText("YOUR 2026 YEARBOOK QUOTE",78,930);
+ctx.fillStyle="#28212b";ctx.font="700 25px Poppins,Arial";wrapText(ctx,"“"+finalResults.quote+"”",78,980,630,34);
+ctx.fillStyle="#c03558";ctx.font="800 17px Poppins,Arial";ctx.fillText("YOUR 2027 FORECAST",78,1080);
+ctx.fillStyle="#28212b";ctx.font="800 24px Poppins,Arial";wrapText(ctx,finalResults.forecast[0],78,1125,630,31);
+ctx.fillStyle="#514852";ctx.font="500 17px Poppins,Arial";wrapText(ctx,finalResults.forecast[1],78,1180,630,25);
+ctx.fillStyle="#844e93";ctx.font="700 17px Poppins,Arial";ctx.fillText("MENOHELLO.COM  ·  TAKE YOUR OWN UNWRAPPED",64,1270);
 }
 function wrapText(ctx,text,x,y,maxWidth,lineHeight){const words=text.split(" ");let line="";for(let n=0;n<words.length;n++){const test=line+words[n]+" ";if(ctx.measureText(test).width>maxWidth&&n>0){ctx.fillText(line,x,y);line=words[n]+" ";y+=lineHeight;}else line=test;}ctx.fillText(line,x,y);}
 $("downloadBtn").addEventListener("click",()=>{const a=document.createElement("a");a.download="MenoHello-2026-Unwrapped.png";a.href=$("shareCanvas").toDataURL("image/png");a.click();});
