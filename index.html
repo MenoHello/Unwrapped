@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffdfc">
+<title>2026 Unwrapped | MenoHello</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+:root{--paper:#fffdfc;--peach:#ffe9e5;--coral:#ffa798;--berry:#c03558;--plum:#844e93;--purple:#6b3fa0;--ink:#28212b;--muted:#746b75;--line:#eadedb}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:Poppins,Arial,sans-serif}
+body{min-height:100vh;overflow-x:hidden}
+button{font:inherit}
+.app{min-height:100vh;display:flex;flex-direction:column;position:relative;isolation:isolate}
+.app:before,.app:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(1px)}
+.app:before{width:390px;height:390px;right:-190px;top:-170px;background:var(--peach);opacity:.85}
+.app:after{width:300px;height:300px;left:-190px;bottom:-160px;background:#f1e7f4;opacity:.8}
+.topbar{width:min(100% - 36px,1040px);margin:0 auto;padding:22px 0;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:13px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.brand span{color:var(--berry)}
+.edition-tag{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+main{width:min(100% - 36px,850px);margin:auto;flex:1;display:flex;align-items:center;padding:24px 0 58px}
+.screen{width:100%;display:none;animation:rise .45s ease both}
+.screen.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--berry);margin:0 0 18px}
+.hero{max-width:790px;position:relative}
+.hero h1{font-size:clamp(48px,9vw,104px);line-height:.96;letter-spacing:-.075em;margin:0 0 24px;font-weight:900;text-transform:uppercase}
+.hero h1 .accent{color:var(--berry);display:block}
+.hero-copy{font-size:clamp(15px,2vw,18px);line-height:1.85;max-width:610px;color:#514852}
+.hero-stamp{position:absolute;right:3%;top:8%;width:124px;height:124px;border:1px solid var(--berry);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--berry);font-size:11px;line-height:1.35;font-weight:800;letter-spacing:.08em;transform:rotate(12deg);background:rgba(255,253,252,.72)}
+.btn{border:0;border-radius:999px;background:var(--berry);color:white;padding:16px 26px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{background:#a92c4b;transform:translateY(-2px)}
+.btn.secondary{background:transparent;color:var(--berry);border:1px solid var(--berry)}
+.btn.secondary:hover{background:var(--peach)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.note{font-size:11px;color:var(--muted);margin-top:15px}
+.progress-wrap{margin-bottom:36px}
+.progress-meta{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--muted);margin-bottom:10px}
+.progress{height:5px;background:#f0e6e3;border-radius:10px;overflow:hidden}
+.progress>span{height:100%;display:block;width:0;background:linear-gradient(90deg,var(--berry),var(--plum));transition:width .3s}
+.question-number{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--berry);font-weight:800;margin-bottom:12px}
+.question h2{font-size:clamp(27px,5vw,43px);line-height:1.18;letter-spacing:-.045em;margin:0 0 28px;max-width:720px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{background:rgba(255,255,255,.76);border:1px solid var(--line);border-radius:14px;padding:17px 18px;text-align:left;min-height:74px;display:flex;align-items:center;gap:14px;color:var(--ink);font-size:13px;line-height:1.5;cursor:pointer;transition:.18s}
+.option:hover{border-color:var(--berry);transform:translateY(-2px);background:white}
+.option.selected{border-color:var(--berry);background:var(--peach);box-shadow:0 0 0 1px var(--berry) inset}
+.option .letter{flex:0 0 27px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#f5ecea;color:var(--berry);font-size:10px;font-weight:800}
+.option.selected .letter{background:var(--berry);color:white}
+.question-nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px}
+.text-btn{border:0;background:none;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;padding:10px 0}
+.text-btn:hover{color:var(--berry)}
+.next-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.result-slide{max-width:760px;margin:0 auto;position:relative;padding:clamp(25px,6vw,54px);border-radius:24px;overflow:hidden;min-height:390px;display:flex;flex-direction:column;justify-content:center;background:var(--peach)}
+.result-slide:after{content:"";position:absolute;width:310px;height:310px;border:1px solid rgba(132,78,147,.28);border-radius:50%;right:-115px;bottom:-145px;box-shadow:0 0 0 22px rgba(132,78,147,.04),0 0 0 48px rgba(132,78,147,.035)}
+.result-slide.purple{background:#eee5f1}
+.result-slide.berry{background:#f6e1e5}
+.result-slide.white{background:#fff;border:1px solid var(--line)}
+.result-slide .kicker{position:relative;z-index:1}
+.result-slide h2{position:relative;z-index:1;font-size:clamp(38px,7vw,72px);line-height:.98;letter-spacing:-.065em;text-transform:uppercase;margin:0 0 22px;max-width:650px}
+.result-slide p{position:relative;z-index:1;font-size:15px;line-height:1.8;max-width:550px;margin:0;color:#514852}
+.result-slide .big-stat{font-size:clamp(54px,10vw,100px);font-weight:900;letter-spacing:-.08em;color:var(--berry);line-height:1}
+.slide-nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.slide-count{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.share-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,340px);gap:32px;align-items:center}
+.share-copy h2{font-size:clamp(36px,6vw,58px);line-height:1;letter-spacing:-.06em;text-transform:uppercase;margin:0 0 18px}
+.share-copy p{color:var(--muted);font-size:14px;line-height:1.8}
+.share-card{aspect-ratio:4/5;border-radius:18px;overflow:hidden;box-shadow:0 18px 45px rgba(62,36,52,.14);background:var(--peach)}
+.share-card canvas{width:100%;height:100%;display:block}
+.footer{padding:16px 18px 24px;text-align:center;color:#968b94;font-size:10px;letter-spacing:.06em}
+.footer strong{color:var(--berry)}
+@media(max-width:650px){.hero-stamp{position:relative;right:auto;top:auto;margin:26px 0 0;width:88px;height:88px;font-size:9px}.options{grid-template-columns:1fr}.option{min-height:62px}.share-layout{grid-template-columns:1fr}.share-card{max-width:290px;margin:0 auto}.topbar{padding:16px 0}main{padding:20px 0 38px}.result-slide{min-height:360px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar"><div class="brand">Meno<span>Hello</span></div><div class="edition-tag">The 2026 year-end edition</div></header>
+<main>
+<section class="screen active" id="welcome">
+<div class="hero">
+<p class="kicker">A year in review · 2026</p>
+<h1>2026 <span class="accent">UNWRAPPED</span><span style="font-size:.48em;letter-spacing:-.04em;display:block;margin-top:12px">BECAUSE WHAT EVEN WAS THAT?</span></h1>
+<p class="hero-copy">The highs. The lows. The "what was I thinking?" moments. And the things you somehow pulled off.<br><br>Ten questions will reveal your year-end personality, your very official (okay, not official) award, some questionable statistics, and your 2027 forecast.</p>
+<div class="hero-stamp">10 QUESTIONS<br>1 VERY YOU<br>YEAR IN REVIEW</div>
+<div class="btn-row"><button class="btn" id="startBtn">Unwrap my year</button></div>
+<p class="note">No names. No sign-up. Just your year, with a little perspective.</p>
+</div>
+</section>
+<section class="screen" id="quiz">
+<div class="progress-wrap"><div class="progress-meta"><span id="progressLabel">Question 1 of 10</span><span id="progressPct">10%</span></div><div class="progress"><span id="progressBar"></span></div></div>
+<div class="question"><div class="question-number" id="questionNumber">QUESTION 01</div><h2 id="questionTitle"></h2><div class="options" id="options"></div></div>
+<div class="question-nav"><button class="text-btn" id="backBtn">← Back</button><button class="btn next-btn" id="nextBtn" disabled>Next</button></div>
+</section>
+<section class="screen" id="results">
+<div class="result-slide" id="resultCard"><p class="kicker" id="resultKicker"></p><h2 id="resultTitle"></h2><p id="resultText"></p></div>
+<div class="slide-nav"><button class="text-btn" id="resultBack">← Back</button><span class="slide-count" id="slideCount">01 / 06</span><button class="btn" id="resultNext">Next</button></div>
+</section>
+<section class="screen" id="share">
+<div class="share-layout">
+<div class="share-copy"><p class="kicker">That's a wrap</p><h2>Your year.<br>Your plot.<br>Your rules.</h2><p>Your 2026 Unwrapped is ready. Save your card or share the experience with someone who also deserves a year-end debrief.</p><div class="btn-row"><button class="btn" id="downloadBtn">Save my card</button><button class="btn secondary" id="shareBtn">Share</button></div><p class="note" id="shareNote">Your answers stay anonymous. The share card does not include your answers.</p><button class="text-btn" id="restartBtn">Start over ↻</button></div>
+<div class="share-card"><canvas id="shareCanvas" width="800" height="1000"></canvas></div>
+</div>
+</section>
+</main>
+<footer class="footer">Made with curiosity (and questionable statistics) by <strong>MenoHello</strong>.</footer>
+</div>
+<script>
+(function(){
+"use strict";
+const TRACKING_URL="https://script.google.com/macros/s/AKfycby0UywGcFi7AvK2fZ70A9JbIY0ER4QworJThL1I4LWMY9K6V4i0cwbpaUbMaWjuvSKU/exec";
+const questions=[
+{q:"What best describes how you navigated 2026?",a:["Had a plan. The universe had other ideas.","Made it up as I went along.","Somehow kept all the plates spinning.","Took the scenic route. Several times.","Honestly, I'm impressed I'm still here."]},
+{q:"What did you spend an unreasonable amount of time doing this year?",a:["Scrolling on my phone.","Looking for something I just had in my hand.","Worrying about things that never happened.","Researching something I absolutely did not need to know.","Replaying conversations in my head.","Wondering what I walked into this room for."]},
+{q:"What did you Google most often?",a:["Is this normal?","How to do something I should already know.","What time does [insert business] close?","Symptoms I probably shouldn't have Googled.","Random facts that became temporarily essential.","Everything. Google knows me better than my family."]},
+{q:"What was your social battery like this year?",a:["Fully charged. I was everyone's favorite person.","Usually around 50%.","Depends who's asking.","12% and no charger.","Please text me. Don't call me.","I canceled plans and immediately felt better."]},
+{q:"What was your biggest win this year?",a:["I finally put myself first.","I did something that scared me.","I walked away from something that wasn't working.","I accomplished a long-standing goal.","I made it through a difficult season.","My biggest win was simply showing up."]},
+{q:"What are you leaving behind in 2026?",a:["People-pleasing.","Overthinking everything.","Saying yes when I mean no.","Unrealistic expectations.","Comparing myself to other people.","Absolutely nothing. I'm taking all my baggage with me."]},
+{q:"What did you officially run out of this year?",a:["Patience.","Energy.","FOMO.","Tolerance for nonsense.","Storage space on my phone.","Give-a-damn."]},
+{q:"What would you like more of in 2027?",a:["More fun, less responsibility.","More money, fewer problems.","Better health and more energy.","More adventures.","Protecting my peace.","Figure it out as I go."]},
+{q:"If you could send one text message to your January 2026 self, what would it say?",a:["Buckle up.","Don't buy that.","You're going to be fine.","We need to talk.","Cancel those plans.","You have no idea what's coming."]},
+{q:"What would you like your 2026 yearbook quote to be?",a:["Well, that was unexpected.","I did what I could with what I had.","Still fabulous. Slightly exhausted.","No regrets. A few questions.","Onward and preferably somewhere warm.","To be continued..."]}
+];
+const personalities=[
+["THE PLOT TWIST PRO","You had a plan. Then 2026 happened.","You adapted, improvised, and somehow made it to the end of the year with a story to tell."],
+["THE BOUNDARY BOSS","Your tolerance for nonsense has left the building.","You learned that not everything deserves your time, energy, or response."],
+["THE BEAUTIFUL CHAOS","Was there a plan? Technically, yes.","You embraced the unexpected, lost a few things along the way, and kept things interesting."],
+["THE COMEBACK CLUB","You bent. You adapted. You kept going.","This year tested you, but it didn't get the last word."],
+["THE LOW-BATTERY LEGEND","Currently accepting texts, not phone calls.","You discovered the beauty of protecting your energy and declining invitations without writing a dissertation."],
+["THE OVERTHINKING OLYMPIAN","You considered every possibility. Twice.","Your brain ran a full-service research department, even when nobody requested one."],
+["THE UNBOTHERED ERA","Less explaining. More living.","You started caring a little less about what everyone else thought—and a lot more about what you wanted."],
+["THE STILL FABULOUS EDITION","A few questionable moments. An excellent attitude.","You found ways to enjoy the year, even when it didn't exactly cooperate."]
+];
+const awards=[
+["THE BEAUTIFUL CHAOS CHAMPION","For making it up as you went along—and somehow making it work."],
+["THE COMEBACK CLUB CAPTAIN","You took a few hits, found your footing, and kept moving forward."],
+["THE PROFESSIONAL PLATE SPINNER","Running on iced coffee and optimism. You adapted. You kept going."],
+["THE SELECTIVE SOCIALITE","Your social calendar has a screening process. Not everyone makes the guest list."],
+["CHIEF CHAOS COORDINATOR CZAR","Kept all 37 mental tabs open without crashing (mostly) and still remembered everyone's birthdays."],
+["THE QUIETLY UNSTOPPABLE QUEEN","Made big moves behind the scenes without announcing a single step until it was already done."],
+["THE BOUNDARY BOSS","Discovered that 'no' is a complete sentence. Used it accordingly."],
+["THE OVERTHINKING OLYMPIAN","Reviewed every possible outcome, including several that had absolutely no chance of happening."],
+["THE GIVE-A-DAMN GRANDMASTER","Officially out of patience for things that simply do not deserve it."],
+["THE MAIN CHARACTER MVP","Stopped waiting for permission and started making yourself a priority."],
+["THE MVP OF FIGURING IT OUT","Made the best of what you had, even when the year forgot to provide instructions."]
+];
+const forecasts=[
+["78% CHANCE OF CHOOSING YOURSELF","The odds are looking good. The other 22% is still working on it."],
+["FEWER BROWSER TABS, FIRMER BOUNDARIES","Less mental clutter. More clarity about what deserves your attention."],
+["PROTECTING YOUR PEACE LIKE IT'S A VIP PASS","Access is limited. The guest list is getting shorter."],
+["TURNING 'WHAT IF' INTO 'WATCH THIS'","Less second-guessing. More doing."],
+["THRIVING ON YOUR OWN TERMS—NO PERMISSION NEEDED","Your life. Your rules. Your timeline."],
+["STILL OPENING 37 TABS, JUST CLOSING THEM FASTER","Personal growth doesn't mean abandoning your personality."],
+["SUSPICIOUSLY ORGANIZED BY Q2, DELIGHTFULLY HUMAN BY Q4","A little more organized, a lot more comfortable with imperfection."],
+["ARCHIVING YOUR INBOX INSTEAD OF READING IT","Some things are better left unopened."],
+["MASTERING THE ART OF THE STRATEGIC NAP","It's a non-negotiable."],
+["LESS EXPLAINING. MORE LIVING.","You don't owe everyone a footnote."],
+["MORE FUN. FEWER OBLIGATIONS.","A little more room for the things you actually enjoy."],
+["YOUR COMEBACK IS LOADING","Keep going. There's more ahead."],
+["THE BEST IS STILL UNWRITTEN","There's plenty of story left to tell."]
+];
+const $=id=>document.getElementById(id);
+let answers=Array(10).fill(null),sessionId="",resultSlides=[],slideIndex=0,finalResults={};
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
+function track(payload){try{fetch(TRACKING_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload),keepalive:true}).catch(()=>{});}catch(e){}}
+function start(){answers=Array(10).fill(null);sessionId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"mh-"+Date.now()+"-"+Math.random().toString(36).slice(2);track({eventType:"START",sessionId:sessionId,openingEdition:""});renderQuestion(0);show("quiz");}
+function renderQuestion(i){const q=questions[i];$("questionNumber").textContent="QUESTION "+String(i+1).padStart(2,"0");$("questionTitle").textContent=q.q;$("progressLabel").textContent="Question "+(i+1)+" of 10";$("progressPct").textContent=Math.round((i+1)*10)+"%";$("progressBar").style.width=((i+1)*10)+"%";$("options").innerHTML="";q.a.forEach((answer,j)=>{const b=document.createElement("button");b.className="option"+(answers[i]===j?" selected":"");b.type="button";b.innerHTML='<span class="letter">'+String.fromCharCode(65+j)+'</span><span></span>';b.querySelector("span:last-child").textContent=answer;b.addEventListener("click",()=>{answers[i]=j;renderQuestion(i);});$("options").appendChild(b);});$("backBtn").style.visibility=i===0?"hidden":"visible";$("nextBtn").disabled=answers[i]===null;$("nextBtn").textContent=i===9?"Reveal my year":"Next";}
+$("startBtn").addEventListener("click",start);
+$("backBtn").addEventListener("click",()=>{const i=Number($("questionNumber").textContent.slice(-2))-1;if(i>0)renderQuestion(i-1);});
+$("nextBtn").addEventListener("click",()=>{const i=Number($("questionNumber").textContent.slice(-2))-1;if(answers[i]===null)return;if(i<9)renderQuestion(i+1);else buildResults();});
+function buildResults(){
+const a=answers;
+let personality=2;
+if(a[5]===0||a[5]===2||a[7]===4)personality=1;
+else if(a[4]===4||a[4]===5)personality=3;
+else if(a[3]>=3)personality=4;
+else if(a[1]===2||a[1]===4||a[2]===0||a[2]===3)personality=5;
+else if(a[0]===2)personality=0;
+else if(a[7]===0||a[7]===3)personality=6;
+else if(a[9]===2||a[9]===3)personality=7;
+const openingNames=["THE COMEBACK EDITION","THE BOUNDARY BOSS EDITION","THE BEAUTIFUL CHAOS EDITION","THE COMEBACK EDITION","THE LOW-BATTERY EDITION","THE BEAUTIFUL CHAOS EDITION","THE MAIN CHARACTER EDITION","THE STILL FABULOUS EDITION"];
+const openingLines=[
+["WELL, THAT HAPPENED.","AND YOU HANDLED IT."],
+["LESS PEOPLE-PLEASING.","MORE DOING WHAT YOU WANT."],
+["2026 WAS A LOT.","AND YOU WERE A LOT TO HANDLE."],
+["YOU GOT KNOCKED OFF COURSE.","YOU FOUND YOUR WAY BACK."],
+["YOUR ENERGY HAD TERMS AND CONDITIONS.","FAIR ENOUGH."],
+["NO MAP. QUESTIONABLE DIRECTIONS.","YOU MADE IT A STORY."],
+["LESS WAITING FOR PERMISSION.","MORE MAKING THE CALL."],
+["A FEW QUESTIONABLE MOMENTS.","AN EXCELLENT ATTITUDE."]
+];
+const opening=[openingNames[personality],openingLines[personality][0]+" "+openingLines[personality][1]];
+let awardIndex=10;
+if(a[0]===1||a[0]===3)awardIndex=0;
+else if(a[0]===2)awardIndex=4;
+else if(a[4]===4||a[4]===5)awardIndex=1;
+else if(a[5]===0||a[5]===2||a[7]===4)awardIndex=6;
+else if(a[3]>=3)awardIndex=3;
+else if(a[1]===2||a[1]===4||a[2]===0)awardIndex=7;
+else if(a[6]===3||a[6]===5)awardIndex=8;
+else if(a[4]===0)awardIndex=9;
+else if(a[0]===2)awardIndex=2;
+const statPool=[
+"100% committed to figuring it out eventually.",
+"12% social battery. 100% ready to go home.",
+"Still showing up: undefeated.",
+"Made it through another year without a user manual.",
+"Kept 37 mental tabs open. Closed approximately 2.",
+"Successfully turned a minor inconvenience into a full research project.",
+"Achieved expert-level proficiency in looking for things already in hand.",
+"Maintained a 100% commitment to asking “Is this normal?”",
+"Demonstrated exceptional ability to cancel plans and feel immediately better.",
+"Survived more plot twists than any reasonable person should have to.",
+"Continued functioning despite multiple low-battery warnings.",
+"∞ PLOT TWISTS SURVIVED — Unofficial. Uncountable. Unrequested."
+];
+const statIndex=[3,4,5,6,7,8,9,10,11,0][a[1]]||0;
+const forecastIndex=[10,0,1,11,2,5][a[7]]||12;
+finalResults={opening:opening[0],openingLine:opening[1],personality:personalities[personality],award:awards[awardIndex],stats:statPool[statIndex],quote:questions[9].a[a[9]],forecast:forecasts[forecastIndex]};
+resultSlides=[
+{kind:"peach",kicker:"YOUR 2026 OPENING CREDITS",title:opening[0],text:opening[1]},
+{kind:"purple",kicker:"YOUR YEAR-END PERSONALITY",title:finalResults.personality[0],text:finalResults.personality[1]+" "+finalResults.personality[2]},
+{kind:"berry",kicker:"YOUR VERY OFFICIAL (NOT OFFICIAL) AWARD",title:finalResults.award[0],text:finalResults.award[1]},
+{kind:"white",kicker:"THE QUESTIONABLE STATISTICS DEPARTMENT",title:"YOUR YEAR IN NUMBERS",text:finalResults.stats+" Entirely unofficial statistics. Calculated using questionable science and your answers."},
+{kind:"peach",kicker:"2026 YEARBOOK",title:"“"+finalResults.quote+"”",text:"And that's the line we're putting under your picture."},
+{kind:"purple",kicker:"A COMPLETELY UNOFFICIAL 2027 FORECAST",title:finalResults.forecast[0],text:finalResults.forecast[1]}
+];
+const payload={eventType:"COMPLETE",sessionId:sessionId,openingEdition:finalResults.opening};
+a.forEach((v,i)=>payload["q"+(i+1)]=questions[i].a[v]);
+payload.personalityType=finalResults.personality[0];payload.award=finalResults.award[0];payload.achievementStats=finalResults.stats;payload.yearbookQuote=finalResults.quote;payload.forecast=finalResults.forecast[0];
+track(payload);slideIndex=0;renderSlide();show("results");
+}
+function renderSlide(){const s=resultSlides[slideIndex];$("resultCard").className="result-slide "+s.kind;$("resultKicker").textContent=s.kicker;$("resultTitle").textContent=s.title;$("resultText").textContent=s.text;$("slideCount").textContent=String(slideIndex+1).padStart(2,"0")+" / 06";$("resultBack").style.visibility=slideIndex===0?"hidden":"visible";$("resultNext").textContent=slideIndex===5?"Create my share card":"Next";}
+$("resultBack").addEventListener("click",()=>{if(slideIndex>0){slideIndex--;renderSlide();}});
+$("resultNext").addEventListener("click",()=>{if(slideIndex<5){slideIndex++;renderSlide();}else{drawShareCard();show("share");}});
+function drawShareCard(){
+const c=$("shareCanvas"),ctx=c.getContext("2d");ctx.fillStyle="#ffe9e5";ctx.fillRect(0,0,800,1000);
+ctx.fillStyle="#844e93";ctx.beginPath();ctx.arc(760,70,240,0,Math.PI*2);ctx.fill();
+ctx.fillStyle="#fffdfc";ctx.beginPath();ctx.arc(760,70,180,0,Math.PI*2);ctx.fill();
+ctx.fillStyle="#c03558";ctx.font="800 24px Poppins,Arial";ctx.fillText("MENOHELLO  /  2026",64,90);
+ctx.fillStyle="#28212b";ctx.font="900 76px Poppins,Arial";ctx.fillText("2026",58,220);
+ctx.fillStyle="#c03558";ctx.font="900 92px Poppins,Arial";ctx.fillText("UNWRAPPED",58,315);
+ctx.fillStyle="#28212b";ctx.font="800 36px Poppins,Arial";wrapText(ctx,finalResults.personality[0],64,435,650,48);
+ctx.fillStyle="#6b3fa0";ctx.font="700 25px Poppins,Arial";wrapText(ctx,finalResults.award[0],64,590,650,38);
+ctx.fillStyle="#514852";ctx.font="500 23px Poppins,Arial";wrapText(ctx,"“"+finalResults.quote+"”",64,735,650,36);
+ctx.fillStyle="#28212b";ctx.font="700 18px Poppins,Arial";ctx.fillText("THE BEST IS STILL UNWRITTEN.",64,900);
+ctx.fillStyle="#844e93";ctx.font="600 16px Poppins,Arial";ctx.fillText("menohello.com",64,945);
+}
+function wrapText(ctx,text,x,y,maxWidth,lineHeight){const words=text.split(" ");let line="";for(let n=0;n<words.length;n++){const test=line+words[n]+" ";if(ctx.measureText(test).width>maxWidth&&n>0){ctx.fillText(line,x,y);line=words[n]+" ";y+=lineHeight;}else line=test;}ctx.fillText(line,x,y);}
+$("downloadBtn").addEventListener("click",()=>{const a=document.createElement("a");a.download="MenoHello-2026-Unwrapped.png";a.href=$("shareCanvas").toDataURL("image/png");a.click();});
+$("shareBtn").addEventListener("click",async()=>{const note=$("shareNote");try{const blob=await new Promise(resolve=>$("shareCanvas").toBlob(resolve,"image/png"));if(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([blob],"MenoHello-2026-Unwrapped.png",{type:"image/png"})]})){await navigator.share({title:"My 2026 Unwrapped",text:"Here's my 2026 Unwrapped. What's yours?",files:[new File([blob],"MenoHello-2026-Unwrapped.png",{type:"image/png"})]});}else if(navigator.clipboard){await navigator.clipboard.writeText(window.location.href);note.textContent="Link copied. You can also save your card and attach it to a message.";}else{note.textContent="Use Save my card to download your share image."}}catch(e){note.textContent="Use Save my card to download your share image."}});
+$("restartBtn").addEventListener("click",()=>{show("welcome");});
+})();
+</script>
+</body>
+</html>
