@@ -100,12 +100,12 @@ main{width:min(100% - 36px,850px);margin:auto;flex:1;display:flex;align-items:ce
 <div class="question-nav"><button class="text-btn" id="backBtn">← Back</button><button class="btn next-btn" id="nextBtn" disabled>Next</button></div>
 </section>
 <section class="screen" id="results">
-<div class="result-slide" id="resultCard"><p class="kicker" id="resultKicker"></p><h2 id="resultTitle"></h2><p id="resultText"></p></div>
+<div class="result-slide" id="resultCard"><p class="kicker" id="resultKicker"></p><h2 id="resultTitle"></h2><div id="resultText"></div></div>
 <div class="slide-nav"><button class="text-btn" id="resultBack">← Back</button><span class="slide-count" id="slideCount">01 / 06</span><button class="btn" id="resultNext">Next</button></div>
 </section>
 <section class="screen" id="share">
 <div class="share-layout">
-<div class="share-copy"><p class="kicker">That's a wrap</p><h2>Your year.<br>Your story.<br>Unwrapped.</h2><p>Your 2026 Unwrapped is ready. Save your card or share the experience with someone who also deserves a year-end debrief.</p><div class="btn-row"><button class="btn" id="downloadBtn">Save my card</button><button class="btn secondary" id="shareBtn">Share</button></div><p class="note" id="shareNote">Share your card and invite someone to make their own. Your answers stay anonymous.</p><button class="text-btn" id="restartBtn">Start over ↻</button></div>
+<div class="share-copy"><p class="kicker">That's a wrap</p><h2>Your year.<br>Your story.<br>Unwrapped.</h2><p>Your 2026 Unwrapped is ready. Save a keepsake card or share the link so someone else can unwrap their year too.</p><div class="btn-row"><button class="btn" id="downloadBtn">Save my card</button><button class="btn secondary" id="shareBtn">Share</button></div><p class="note" id="shareNote">Share the MenoHello Unwrapped link. Your personal results stay on this screen; the link preview will show the MenoHello experience.</p><button class="text-btn" id="restartBtn">Start over ↻</button></div>
 <div class="share-card"><canvas id="shareCanvas" width="800" height="1300"></canvas></div>
 </div>
 </section>
@@ -212,29 +212,56 @@ function renderSlide(){const s=resultSlides[slideIndex];$("resultCard").classNam
 $("resultBack").addEventListener("click",()=>{if(slideIndex>0){slideIndex--;renderSlide();}});
 $("resultNext").addEventListener("click",()=>{if(slideIndex<resultSlides.length-1){slideIndex++;renderSlide();}else{drawShareCard();show("share");}});
 function drawShareCard(){
-const c=$("shareCanvas"),ctx=c.getContext("2d");ctx.fillStyle="#ffe9e5";ctx.fillRect(0,0,800,1300);
-ctx.fillStyle="#c03558";ctx.fillRect(0,0,800,18);
-ctx.fillStyle="#c03558";ctx.font="800 24px Poppins,Arial";ctx.fillText("MENOHELLO  /  2026",64,90);
-ctx.fillStyle="#28212b";ctx.font="900 82px Poppins,Arial";ctx.fillText("2026",58,220);
-ctx.fillStyle="#c03558";ctx.font="900 92px Poppins,Arial";ctx.fillText("UNWRAPPED",58,315);
-ctx.fillStyle="#fffdfc";ctx.fillRect(48,365,704,850);
-ctx.fillStyle="#c03558";ctx.font="800 18px Poppins,Arial";ctx.fillText("YOUR YEAR-END PERSONALITY",78,415);
-ctx.fillStyle="#28212b";ctx.font="900 36px Poppins,Arial";wrapText(ctx,finalResults.personality[0],78,465,640,44);
-ctx.fillStyle="#844e93";ctx.font="700 21px Poppins,Arial";wrapText(ctx,finalResults.personality[1],78,535,630,29);
-ctx.fillStyle="#514852";ctx.font="500 18px Poppins,Arial";wrapText(ctx,finalResults.personality[2],78,590,630,27);
-ctx.fillStyle="#c03558";ctx.font="800 18px Poppins,Arial";ctx.fillText("YOUR VERY UNOFFICIAL AWARD",78,710);
-ctx.fillStyle="#28212b";ctx.font="800 29px Poppins,Arial";wrapText(ctx,finalResults.award[0],78,760,630,36);
-ctx.fillStyle="#514852";ctx.font="500 18px Poppins,Arial";wrapText(ctx,finalResults.award[1],78,820,630,27);
-ctx.fillStyle="#844e93";ctx.font="800 17px Poppins,Arial";ctx.fillText("YOUR 2026 YEARBOOK QUOTE",78,930);
-ctx.fillStyle="#28212b";ctx.font="700 25px Poppins,Arial";wrapText(ctx,"“"+finalResults.quote+"”",78,980,630,34);
-ctx.fillStyle="#c03558";ctx.font="800 17px Poppins,Arial";ctx.fillText("YOUR 2027 FORECAST",78,1080);
-ctx.fillStyle="#28212b";ctx.font="800 24px Poppins,Arial";wrapText(ctx,finalResults.forecast[0],78,1125,630,31);
-ctx.fillStyle="#514852";ctx.font="500 17px Poppins,Arial";wrapText(ctx,finalResults.forecast[1],78,1180,630,25);
-ctx.fillStyle="#844e93";ctx.font="700 17px Poppins,Arial";ctx.fillText("MENOHELLO.COM  ·  TAKE YOUR OWN UNWRAPPED",64,1270);
+const c=$("shareCanvas"),ctx=c.getContext("2d");c.width=900;c.height=1300;
+const card=(x,y,w,h,r,color,stroke)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=color;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}};
+const write=(v,x,y,font,color,width,line=28)=>{ctx.font=font;ctx.fillStyle=color;wrapText(ctx,v,x,y,width,line);};
+ctx.fillStyle="#fffdfc";ctx.fillRect(0,0,900,1300);
+ctx.fillStyle="#844e93";ctx.beginPath();ctx.arc(850,15,170,0,Math.PI*2);ctx.fill();
+ctx.fillStyle="#ffe9e5";ctx.beginPath();ctx.arc(20,1290,160,0,Math.PI*2);ctx.fill();
+write("MENOHELLO  /  2026",55,65,"800 20px Poppins,Arial","#844e93",780,26);
+card(45,100,810,190,24,"#844e93");
+write("2026 UNWRAPPED",75,145,"800 17px Poppins,Arial","#ffe9e5",740,24);
+write(finalResults.opening,75,202,"900 42px Poppins,Arial","#ffffff",740,48);
+write(finalResults.openingLine,75,250,"600 18px Poppins,Arial","#ffe9e5",740,25);
+card(45,315,395,220,20,"#ffe9e5","#d7a4b1");
+write("YOUR PERSONALITY",70,355,"800 14px Poppins,Arial","#844e93",345,20);
+write(finalResults.personality[0],70,405,"900 27px Poppins,Arial","#51305f",345,32);
+write(finalResults.personality[1],70,475,"600 16px Poppins,Arial","#514852",345,22);
+card(460,315,395,220,20,"#e9dcfa","#b69ac2");
+write("YOUR UNOFFICIAL AWARD",485,355,"800 14px Poppins,Arial","#6b3fa0",345,20);
+write(finalResults.award[0],485,405,"900 25px Poppins,Arial","#51305f",345,31);
+write(finalResults.award[1],485,475,"500 15px Poppins,Arial","#514852",345,21);
+card(45,560,810,150,20,"#f8d9e8","#d7a0ae");
+write("YOUR 2027 FORECAST",72,600,"800 14px Poppins,Arial","#844e93",750,20);
+write(finalResults.forecast[0],72,650,"900 30px Poppins,Arial","#51305f",750,36);
+write(finalResults.forecast[1],72,685,"500 15px Poppins,Arial","#514852",750,20);
+card(45,735,390,245,20,"#33203e");
+write("QUESTIONABLE STATISTICS",70,775,"800 14px Poppins,Arial","#ffd2cb",340,20);
+finalResults.stats.slice(0,2).forEach((st,i)=>{const y=835+i*88;write(st.value,70,y,"900 34px Poppins,Arial","#ffffff",340,38);write(st.label,70,y+25,"800 11px Poppins,Arial","#ffd2cb",340,16);});
+card(460,735,395,245,20,"#fff0e9","#e6c5ce");
+write("UNOFFICIAL ACHIEVEMENTS",485,775,"800 14px Poppins,Arial","#844e93",345,20);
+write(finalResults.achievements[0].text,485,825,"600 16px Poppins,Arial","#514852",345,23);
+write(finalResults.achievements[1].text,485,900,"600 16px Poppins,Arial","#514852",345,23);
+card(45,1005,810,125,20,"#eee5f1","#b69ac2");
+write("YOUR 2026 YEARBOOK QUOTE",72,1045,"800 14px Poppins,Arial","#6b3fa0",750,20);
+write("“"+finalResults.quote+"”",72,1095,"800 28px Poppins,Arial","#51305f",750,34);
+write("MENOHELLO.COM  ·  UNWRAP YOUR 2026",55,1195,"800 17px Poppins,Arial","#844e93",780,24);
 }
 function wrapText(ctx,text,x,y,maxWidth,lineHeight){const words=text.split(" ");let line="";for(let n=0;n<words.length;n++){const test=line+words[n]+" ";if(ctx.measureText(test).width>maxWidth&&n>0){ctx.fillText(line,x,y);line=words[n]+" ";y+=lineHeight;}else line=test;}ctx.fillText(line,x,y);}
 $("downloadBtn").addEventListener("click",()=>{const a=document.createElement("a");a.download="MenoHello-2026-Unwrapped.png";a.href=$("shareCanvas").toDataURL("image/png");a.click();});
-$("shareBtn").addEventListener("click",async()=>{const note=$("shareNote");const invite="I just did MenoHello's 2026 Unwrapped. Take a few minutes to unwrap your own year: "+window.location.href;try{const blob=await new Promise(resolve=>$("shareCanvas").toBlob(resolve,"image/png"));const file=new File([blob],"MenoHello-2026-Unwrapped.png",{type:"image/png"});if(navigator.share){if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:"My 2026 Unwrapped",text:invite,url:window.location.href,files:[file]});}else{await navigator.share({title:"My 2026 Unwrapped",text:invite,url:window.location.href});note.textContent="Your invitation link was shared. Save your card separately if you want to include the image."}}else if(navigator.clipboard){await navigator.clipboard.writeText(invite);note.textContent="Invitation copied, including the link to make your own Unwrapped. Save your card separately to attach it.";}else{note.textContent="Save your card, then copy this page address to invite someone: "+window.location.href;}}catch(e){if(e&&e.name==="AbortError"){note.textContent="Sharing canceled. Your card is still here if you'd like to try again.";}else{note.textContent="Sharing isn't available here. Save your card and copy this page address to invite someone: "+window.location.href;}}});
+$("shareBtn").addEventListener("click",async()=>{
+const note=$("shareNote"),shareUrl="https://www.menohello.com/unwrapped";
+const invite="Check out my 2026 Unwrapped year-end review!\n\nNow it's your turn. Unwrap your 2026: "+shareUrl;
+try{
+if(navigator.share){await navigator.share({title:"MenoHello Unwrapped | 2026",text:invite,url:shareUrl});note.textContent="Your Unwrapped link is ready to share. Where supported, the MenoHello preview image will appear with the link.";}
+else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(invite);note.textContent="Your invitation and Unwrapped link have been copied. Paste them into a message or post.";}
+else{note.textContent="Copy this link to invite someone to unwrap their year: "+shareUrl;}
+}catch(e){
+if(e&&e.name==="AbortError"){note.textContent="Sharing canceled. Your results are still here.";}
+else if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(invite);note.textContent="Your invitation and Unwrapped link have been copied.";}catch(err){note.textContent="Copy this link to invite someone: "+shareUrl;}}
+else{note.textContent="Copy this link to invite someone: "+shareUrl;}
+}
+});
 $("restartBtn").addEventListener("click",()=>{show("welcome");});
 })();
 </script>
