@@ -21,15 +21,10 @@ button{font:inherit}
 .brand span{color:var(--berry)}
 .edition-tag{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
 main{width:min(100% - 36px,850px);margin:auto;flex:1;display:flex;align-items:center;padding:24px 0 58px}
-.screen{width:100%;display:none}
+.screen{width:100%;display:none;animation:rise .45s ease both}
 .screen.active{display:block}
-.screen.active.slide-forward{animation:slideInRight .36s cubic-bezier(.22,.8,.36,1) both}
-.screen.active.slide-back{animation:slideInLeft .36s cubic-bezier(.22,.8,.36,1) both}
-@keyframes slideInRight{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:translateX(0)}}
-@keyframes slideInLeft{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:translateX(0)}}
-@keyframes cardSlideForward{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:translateX(0)}}
-@keyframes cardSlideBack{from{opacity:0;transform:translateX(-46px)}to{opacity:1;transform:translateX(0)}}
-@keyframes slideStagger{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideStagger{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes tilePop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 .kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--berry);margin:0 0 18px}
 .hero{max-width:790px;position:relative}
@@ -47,9 +42,6 @@ main{width:min(100% - 36px,850px);margin:auto;flex:1;display:flex;align-items:ce
 .progress-meta{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--muted);margin-bottom:10px}
 .progress{height:5px;background:#f0e6e3;border-radius:10px;overflow:hidden}
 .progress>span{height:100%;display:block;width:0;background:linear-gradient(90deg,var(--berry),var(--plum));transition:width .3s}
-.question{position:relative}
-.question.card-slide-forward{animation:cardSlideForward .34s cubic-bezier(.22,.8,.36,1) both}
-.question.card-slide-back{animation:cardSlideBack .34s cubic-bezier(.22,.8,.36,1) both}
 .question-number{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--berry);font-weight:800;margin-bottom:12px}
 .question h2{font-size:clamp(27px,5vw,43px);line-height:1.18;letter-spacing:-.045em;margin:0 0 28px;max-width:720px}
 .options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -63,8 +55,6 @@ main{width:min(100% - 36px,850px);margin:auto;flex:1;display:flex;align-items:ce
 .text-btn:hover{color:var(--berry)}
 .next-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
 .result-slide{max-width:760px;margin:0 auto;position:relative;padding:clamp(25px,6vw,54px);border:2px solid #d7a4b1;border-radius:24px;overflow:hidden;min-height:390px;display:flex;flex-direction:column;justify-content:center;background:var(--peach);box-shadow:0 8px 24px rgba(65,35,60,.06)}
-.result-slide.card-slide-forward{animation:cardSlideForward .36s cubic-bezier(.22,.8,.36,1) both}
-.result-slide.card-slide-back{animation:cardSlideBack .36s cubic-bezier(.22,.8,.36,1) both}
 .result-slide:before,.result-slide:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
 .result-slide:before{width:190px;height:190px;right:-115px;top:-115px;background:rgba(255,167,152,.26)}
 .result-slide:after{width:180px;height:180px;left:-115px;bottom:-120px;background:rgba(132,78,147,.13)}
@@ -226,7 +216,7 @@ main{width:min(100% - 36px,850px);margin:auto;flex:1;display:flex;align-items:ce
  <div class="app">
 <header class="topbar"><a class="brand" target="_blank" rel="noopener noreferrer" href="https://www.menohello.com/" aria-label="MenoHello home" style="text-decoration:none;color:inherit">Meno<span>Hello</span></a><div class="edition-tag">The 2026 year-end edition</div></header>
 <main>
-<section class="screen active slide-forward" id="welcome">
+<section class="screen active" id="welcome">
 <div class="hero">
 <p class="kicker">A year in review · 2026</p>
 <h1>2026 <span class="accent">UNWRAPPED</span><span style="font-size:.48em;letter-spacing:-.04em;display:block;margin-top:12px">BECAUSE WHAT EVEN WAS THAT?</span></h1>
@@ -238,7 +228,7 @@ main{width:min(100% - 36px,850px);margin:auto;flex:1;display:flex;align-items:ce
 </section>
 <section class="screen" id="quiz">
 <div class="progress-wrap"><div class="progress-meta"><span id="progressLabel">Question 1 of 10</span><span id="progressPct">10%</span></div><div class="progress"><span id="progressBar"></span></div></div>
-<div class="question" id="questionBlock"><div class="question-number" id="questionNumber">QUESTION 01</div><h2 id="questionTitle"></h2><div class="options" id="options"></div></div>
+<div class="question"><div class="question-number" id="questionNumber">QUESTION 01</div><h2 id="questionTitle"></h2><div class="options" id="options"></div></div>
 <div class="question-nav"><button class="text-btn" id="backBtn">← Back</button><button class="btn next-btn" id="nextBtn" disabled>Next</button></div>
 </section>
 <section class="screen" id="results">
@@ -320,49 +310,13 @@ const achievements=[
 ];
 const $=id=>document.getElementById(id);
 let answers=Array(10).fill(null),sessionId="",resultSlides=[],slideIndex=0,finalResults={};
-function animateCard(el,dir="forward"){
-  const cls=dir==="back"?"card-slide-back":"card-slide-forward";
-  el.classList.remove("card-slide-forward","card-slide-back");
-  void el.offsetWidth;
-  el.classList.add(cls);
-}
-function show(id,dir="forward"){
-  const cls=dir==="back"?"slide-back":"slide-forward";
-  document.querySelectorAll(".screen").forEach(s=>{
-    s.classList.remove("active","slide-forward","slide-back");
-  });
-  const target=$(id);
-  void target.offsetWidth;
-  target.classList.add("active",cls);
-  window.scrollTo({top:0,behavior:"smooth"});
-}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
 function track(payload){try{fetch(TRACKING_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload),keepalive:true}).catch(()=>{});}catch(e){}}
-function start(){answers=Array(10).fill(null);sessionId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"mh-"+Date.now()+"-"+Math.random().toString(36).slice(2);track({eventType:"START",sessionId:sessionId,openingEdition:""});renderQuestion(0,"forward");show("quiz","forward");}
-function renderQuestion(i,dir="forward",animate=true){
-  const q=questions[i];
-  if(animate)animateCard($("questionBlock"),dir);
-  $("questionNumber").textContent="QUESTION "+String(i+1).padStart(2,"0");
-  $("questionTitle").textContent=q.q;
-  $("progressLabel").textContent="Question "+(i+1)+" of 10";
-  $("progressPct").textContent=Math.round((i+1)*10)+"%";
-  $("progressBar").style.width=((i+1)*10)+"%";
-  $("options").innerHTML="";
-  q.a.forEach((answer,j)=>{
-    const b=document.createElement("button");
-    b.className="option"+(answers[i]===j?" selected":"");
-    b.type="button";
-    b.innerHTML='<span class="letter">'+String.fromCharCode(65+j)+'</span><span></span>';
-    b.querySelector("span:last-child").textContent=answer;
-    b.addEventListener("click",()=>{answers[i]=j;renderQuestion(i,"forward",false);});
-    $("options").appendChild(b);
-  });
-  $("backBtn").style.visibility=i===0?"hidden":"visible";
-  $("nextBtn").disabled=answers[i]===null;
-  $("nextBtn").textContent=i===9?"Reveal my year":"Next";
-}
+function start(){answers=Array(10).fill(null);sessionId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"mh-"+Date.now()+"-"+Math.random().toString(36).slice(2);track({eventType:"START",sessionId:sessionId,openingEdition:""});renderQuestion(0);show("quiz");}
+function renderQuestion(i){const q=questions[i];$("questionNumber").textContent="QUESTION "+String(i+1).padStart(2,"0");$("questionTitle").textContent=q.q;$("progressLabel").textContent="Question "+(i+1)+" of 10";$("progressPct").textContent=Math.round((i+1)*10)+"%";$("progressBar").style.width=((i+1)*10)+"%";$("options").innerHTML="";q.a.forEach((answer,j)=>{const b=document.createElement("button");b.className="option"+(answers[i]===j?" selected":"");b.type="button";b.innerHTML='<span class="letter">'+String.fromCharCode(65+j)+'</span><span></span>';b.querySelector("span:last-child").textContent=answer;b.addEventListener("click",()=>{answers[i]=j;renderQuestion(i);});$("options").appendChild(b);});$("backBtn").style.visibility=i===0?"hidden":"visible";$("nextBtn").disabled=answers[i]===null;$("nextBtn").textContent=i===9?"Reveal my year":"Next";}
 $("startBtn").addEventListener("click",start);
-$("backBtn").addEventListener("click",()=>{const i=Number($("questionNumber").textContent.slice(-2))-1;if(i>0)renderQuestion(i-1,"back",true);});
-$("nextBtn").addEventListener("click",()=>{const i=Number($("questionNumber").textContent.slice(-2))-1;if(answers[i]===null)return;if(i<9)renderQuestion(i+1,"forward",true);else buildResults();});
+$("backBtn").addEventListener("click",()=>{const i=Number($("questionNumber").textContent.slice(-2))-1;if(i>0)renderQuestion(i-1);});
+$("nextBtn").addEventListener("click",()=>{const i=Number($("questionNumber").textContent.slice(-2))-1;if(answers[i]===null)return;if(i<9)renderQuestion(i+1);else buildResults();});
 function pickDistinct(items,count){
 const chosen=[],used=new Set();
 while(chosen.length<count){const available=items.filter(item=>!used.has(item.group));if(!available.length)break;const item=available[Math.floor(Math.random()*available.length)];chosen.push(item);used.add(item.group);}
@@ -391,13 +345,12 @@ resultSlides=[
 const payload={eventType:"COMPLETE",sessionId:sessionId,openingEdition:finalResults.opening};
 a.forEach((v,i)=>payload["q"+(i+1)]=questions[i].a[v]);
 payload.personalityType=finalResults.personality[0];payload.award=finalResults.award[0];payload.achievementStats=selectedStats.map(x=>x.value+" — "+x.label).join(" | ")+"; "+selectedAchievements.map(x=>x.text).join(" | ");payload.yearbookQuote=finalResults.quote;payload.forecast=finalResults.forecast[0];
-track(payload);slideIndex=0;renderSlide("forward");show("results","forward");
+track(payload);slideIndex=0;renderSlide();show("results");
 }
-function renderSlide(dir="forward"){
+function renderSlide(){
 const s=resultSlides[slideIndex];
 const card=$("resultCard");
 card.className="result-slide "+s.kind;
-animateCard(card,dir);
 card.classList.remove("animating");
 void card.offsetWidth;
 card.classList.add("animating");
@@ -451,8 +404,8 @@ $("slideCount").textContent="";
 $("resultBack").style.visibility=slideIndex===0?"hidden":"visible";
 $("resultNext").textContent=slideIndex===resultSlides.length-1?"See my 2026 summary":"Next";
 }
-$("resultBack").addEventListener("click",()=>{if(slideIndex>0){slideIndex--;renderSlide("back");}});
-$("resultNext").addEventListener("click",()=>{if(slideIndex<resultSlides.length-1){slideIndex++;renderSlide("forward");}else{$("shareFeedback").textContent="";drawShareCard();show("share","forward");}});
+$("resultBack").addEventListener("click",()=>{if(slideIndex>0){slideIndex--;renderSlide();}});
+$("resultNext").addEventListener("click",()=>{if(slideIndex<resultSlides.length-1){slideIndex++;renderSlide();}else{$("shareFeedback").textContent="";drawShareCard();show("share");}});
 
 function drawShareCard(){
 const c=$("shareCanvas"),ctx=c.getContext("2d");c.width=900;c.height=1400;
@@ -600,7 +553,7 @@ $("shareBtn").addEventListener("click",async()=>{
     :"PNG downloaded! Copy link: "+shareUrl;
 });
 
-$("restartBtn").addEventListener("click",()=>{show("welcome","back");});
+$("restartBtn").addEventListener("click",()=>{show("welcome");});
 })();
 </script>
 </body>
