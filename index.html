@@ -12,7 +12,13 @@
 html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:Poppins,Arial,sans-serif}
 body{min-height:100vh;overflow-x:hidden}
 button{font:inherit}
-.app{min-height:100vh;display:flex;flex-direction:column;position:relative;isolation:isolate}
+.app {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+}
 .app:before,.app:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(1px)}
 .app:before{width:390px;height:390px;right:-190px;top:-170px;background:var(--peach);opacity:.85}
 .app:after{width:300px;height:300px;left:-190px;bottom:-160px;background:#f1e7f4;opacity:.8}
@@ -20,7 +26,14 @@ button{font:inherit}
 .brand{font-size:13px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
 .brand span{color:var(--berry)}
 .edition-tag{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
-main{width:min(100% - 36px,850px);margin:auto;flex:1;display:flex;align-items:center;padding:24px 0 58px}
+main {
+  width: min(100% - 36px, 850px);
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  padding: 12px 0 28px;
+}
 .screen{width:100%;display:none;animation:rise .45s ease both}
 .screen.active{display:block}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
@@ -565,25 +578,20 @@ $("restartBtn").addEventListener("click",()=>{show("welcome");});
 
   function measureContentHeight() {
     const app = document.querySelector(".app");
-    const activeScreen = document.querySelector(".screen.active");
-    const header = document.querySelector(".topbar");
-    const footer = document.querySelector(".footer");
+    if (!app) return 0;
 
-    const headerH = header ? header.getBoundingClientRect().height : 0;
-    const activeH = activeScreen ? activeScreen.getBoundingClientRect().height : 0;
-    const footerH = footer ? footer.getBoundingClientRect().height : 0;
+    const appRect = app.getBoundingClientRect();
+    const footer = app.querySelector(".footer");
+    const footerBottom = footer ? footer.getBoundingClientRect().bottom : appRect.bottom;
+    const contentHeight = Math.max(appRect.height, footerBottom - appRect.top);
 
-    // Sum visible parts plus vertical padding/margins rather than viewport-inflated scrollHeight
-    const stackedHeight = Math.ceil(headerH + activeH + footerH + 96);
-    const appHeight = app ? Math.ceil(app.scrollHeight) : 0;
-
-    return Math.min(Math.max(stackedHeight, 560), appHeight || stackedHeight, 2400);
+    return Math.ceil(contentHeight + 16);
   }
 
   function sendHeight() {
     const height = measureContentHeight();
     if (!window.parent || window.parent === window || !height) return;
-    if (Math.abs(height - lastSent) < 8) return;
+    if (Math.abs(height - lastSent) < 4) return;
 
     lastSent = height;
     window.parent.postMessage(
@@ -596,17 +604,17 @@ $("restartBtn").addEventListener("click",()=>{show("welcome");});
     clearTimeout(timer);
     timer = setTimeout(function () {
       requestAnimationFrame(sendHeight);
-    }, 80);
+    }, 60);
   }
 
   window.addEventListener("load", function () {
     scheduleSend();
-    setTimeout(sendHeight, 350);
+    setTimeout(sendHeight, 300);
   });
   window.addEventListener("resize", scheduleSend);
   document.addEventListener("click", function () {
     scheduleSend();
-    setTimeout(sendHeight, 380);
+    setTimeout(sendHeight, 360);
   });
 })();
 </script>
