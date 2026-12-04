@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fffdfc">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 Unwrapped | MenoHello">
+<meta property="og:description" content="Take the MenoHello Unwrapped 2026 quiz! Answer 10 fun questions to reveal your year-end personality, unofficial award, questionable stats, and 2027 forecast.">
+<meta property="og:url" content="https://www.menohello.com/unwrapped">
+<meta property="og:image" content="https://img.mailinblue.com/9419935/images/content_library/original/6b12ce7f86bd1a4955a9f296.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 Unwrapped | MenoHello">
+<meta name="twitter:description" content="Take the MenoHello Unwrapped 2026 quiz! Answer 10 fun questions to reveal your year-end personality, unofficial award, questionable stats, and 2027 forecast.">
+<meta name="twitter:image" content="https://img.mailinblue.com/9419935/images/content_library/original/6b12ce7f86bd1a4955a9f296.png">
 <title>2026 Unwrapped | MenoHello</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
@@ -183,7 +192,7 @@ main{width:min(100% - 36px,850px);margin:0 auto;flex:1;display:flex;align-items:
 .result-slide .big-stat{font-size:clamp(54px,10vw,100px);font-weight:900;letter-spacing:-.08em;color:var(--berry);line-height:1}
 .slide-nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
 .slide-count{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.share-layout{display:flex;flex-direction:column;align-items:center;gap:18px;max-width:760px;margin:0 auto}.share-copy{text-align:center;width:100%}.share-copy h2{font-size:clamp(36px,6vw,58px);line-height:1;letter-spacing:-.06em;text-transform:uppercase;margin:0 0 18px}.share-copy p{color:var(--muted);font-size:14px;line-height:1.8}.share-card{width:min(100%,520px);max-width:520px;margin:0 auto;aspect-ratio:9/14;border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(51,32,62,.2);background:#33203e}.share-card canvas{width:100%;height:100%;display:block}.share-link{font-size:12px;color:var(--berry);overflow-wrap:anywhere;margin:0;font-weight:700}.share-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}.share-feedback{min-height:20px;text-align:center;font-size:12px;font-weight:700;color:var(--purple);margin-top:4px}
+.share-layout{display:flex;flex-direction:column;align-items:center;gap:18px;max-width:760px;margin:0 auto}.share-copy{text-align:center;width:100%}.share-copy h2{font-size:clamp(36px,6vw,58px);line-height:1;letter-spacing:-.06em;text-transform:uppercase;margin:0 0 18px}.share-copy p{color:var(--muted);font-size:14px;line-height:1.8}.share-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}.share-feedback{min-height:20px;text-align:center;font-size:12px;font-weight:700;color:var(--purple);margin-top:4px}
 .footer{padding:10px 18px 18px;text-align:center;color:#968b94;font-size:10px;letter-spacing:.06em}
 .footer strong{color:var(--berry)}
 .app:before{display:block}
@@ -192,15 +201,6 @@ main{width:min(100% - 36px,850px);margin:0 auto;flex:1;display:flex;align-items:
   .options{grid-template-columns:1fr}
   .option{min-height:62px}
   .share-layout{display:flex;flex-direction:column}
-  .share-card {
-  width: min(100%, 520px);
-  max-width: 520px;
-  margin: 0 auto;
-  border-radius: 22px;
-  overflow: hidden;
-  box-shadow: 0 20px 50px rgba(51, 32, 62, .2);
-  background: #33203e;
-}
   .topbar{padding:16px 0}
   main{padding:12px 0 20px}
   .result-slide{min-height:360px}
@@ -238,12 +238,9 @@ main{width:min(100% - 36px,850px);margin:0 auto;flex:1;display:flex;align-items:
 </section>
 <section class="screen" id="share">
 <div class="share-layout">
-<div class="share-copy"><p class="kicker">That's a wrap</p><h2>Your year. Your story. Unwrapped.</h2><p>Share your card + link with your friends, or save the PNG to post on your feed or story.</p></div>
-<div class="share-card"><canvas id="shareCanvas" width="900" height="1400"></canvas></div>
+<div class="share-copy"><p class="kicker">That's a wrap</p><h2>Your year. Your story. Unwrapped.</h2><p>Share your Unwrapped link with a friend and see what their 2026 says about them.</p></div>
 <div class="share-actions">
-<button class="btn" id="shareBtn" type="button">Share Card &amp; Link</button>
-<button class="btn secondary" id="downloadBtn" type="button">Download PNG</button>
-<a class="share-link" href="https://www.menohello.com/unwrapped" target="_blank" rel="noopener noreferrer">www.menohello.com/unwrapped</a>
+<button class="btn" id="shareBtn" type="button">Share Unwrapped</button>
 <button class="text-btn" id="restartBtn" type="button">Start over ↻</button>
 </div>
 <div class="share-feedback" id="shareFeedback" role="status"></div>
@@ -406,248 +403,36 @@ $("resultBack").style.visibility=slideIndex===0?"hidden":"visible";
 $("resultNext").textContent=slideIndex===resultSlides.length-1?"See my 2026 summary":"Next";
 }
 $("resultBack").addEventListener("click",()=>{if(slideIndex>0){slideIndex--;renderSlide();}});
-$("resultNext").addEventListener("click",()=>{if(slideIndex<resultSlides.length-1){slideIndex++;renderSlide();}else{$("shareFeedback").textContent="";drawShareCard();show("share");}});
+$("resultNext").addEventListener("click",()=>{if(slideIndex<resultSlides.length-1){slideIndex++;renderSlide();}else{$("shareFeedback").textContent="";show("share");}});
 
-function drawShareCard(){
-const c=$("shareCanvas"),ctx=c.getContext("2d");c.width=900;
-
-function layoutLines(text,font,maxWidth){
-  ctx.font=font;
-  const words=String(text||"").split(/\s+/).filter(Boolean);
-  const lines=[];
-  let line="";
-  for(let n=0;n<words.length;n++){
-    const test=line?line+" "+words[n]:words[n];
-    if(ctx.measureText(test).width>maxWidth&&line){
-      lines.push(line);
-      line=words[n];
-    }else{
-      line=test;
-    }
-  }
-  if(line)lines.push(line);
-  return lines;
-}
-
-function drawLines(lines,x,y,font,color,lineHeight){
-  ctx.font=font;
-  ctx.fillStyle=color;
-  ctx.textAlign="left";
-  ctx.textBaseline="top";
-  lines.forEach((ln,idx)=>{
-    ctx.fillText(ln,x,y+idx*lineHeight);
-  });
-  return y+lines.length*lineHeight;
-}
-
-function fitTitleFont(text,baseSize,minSize,maxWidth,weight="900"){
-  for(let sz=baseSize;sz>=minSize;sz-=2){
-    const font=weight+" "+sz+"px Poppins,Arial,sans-serif";
-    const lines=layoutLines(text,font,maxWidth);
-    const widest=Math.max(...lines.map(l=>{ctx.font=font;return ctx.measureText(l).width;}),0);
-    if(lines.length<=2&&widest<=maxWidth){
-      return {size:sz,font:font,lines:lines};
-    }
-  }
-  const font=weight+" "+minSize+"px Poppins,Arial,sans-serif";
-  return {size:minSize,font:font,lines:layoutLines(text,font,maxWidth)};
-}
-
-function card(x,y,w,h,r,color,stroke,shadow){
-  ctx.save();
-  if(shadow){ctx.shadowColor="rgba(26,13,34,.22)";ctx.shadowBlur=22;ctx.shadowOffsetY=10;}
-  ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=color;ctx.fill();
-  ctx.restore();
-  if(stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}
-}
-
-// Compute section positions first so canvas height fits tightly with zero trailing gap
-const openY=86,openH=182;
-const rowY=288;
-const pTitleFit=fitTitleFont(finalResults.personality[0],25,20,340,"900");
-const pDescLines=layoutLines(finalResults.personality.slice(1).join(" "),"500 16px Poppins,Arial,sans-serif",340);
-const pNeeded=(pTitleFit.lines.length*Math.round(pTitleFit.size*1.18))+(pDescLines.length*23)+92;
-
-const aTitleFit=fitTitleFont(finalResults.award[0],23,18,340,"900");
-const aDescLines=layoutLines(finalResults.award.slice(1).join(" "),"500 16px Poppins,Arial,sans-serif",340);
-const aNeeded=(aTitleFit.lines.length*Math.round(aTitleFit.size*1.18))+(aDescLines.length*23)+92;
-const rowH=Math.max(236,pNeeded,aNeeded);
-
-const fcY=rowY+rowH+20;
-const fcTitleFit=fitTitleFont(finalResults.forecast[0],27,21,745,"900");
-const fcDescLines=layoutLines(finalResults.forecast[1],"500 16.5px Poppins,Arial,sans-serif",745);
-const fcH=Math.max(136,(fcTitleFit.lines.length*Math.round(fcTitleFit.size*1.18))+(fcDescLines.length*24)+74);
-
-const midY=fcY+fcH+20;
-const statItems=finalResults.stats.slice(0,2);
-const achItems=finalResults.achievements.slice(0,2);
-
-const statHeights=statItems.map(st=>{
-  const vFit=fitTitleFont(st.value,25,20,340,"900");
-  const lLines=layoutLines(st.label,"800 12.5px Poppins,Arial,sans-serif",340);
-  return {vFit,lLines,h:(vFit.lines.length*Math.round(vFit.size*1.15))+(lLines.length*18)+14};
-});
-const statTotalH=statHeights.reduce((acc,s)=>acc+s.h,0)+68;
-
-const achBlocks=achItems.map(ach=>{
-  const lines=layoutLines("✦ "+ach.text,"600 16.5px Poppins,Arial,sans-serif",335);
-  return {lines,h:lines.length*23+14};
-});
-const achTotalH=achBlocks.reduce((acc,b)=>acc+b.h,0)+68;
-const midH=Math.max(250,statTotalH,achTotalH);
-
-const quoteY=midY+midH+18;
-const quoteLines=layoutLines("“"+finalResults.quote+"”","800 26px Poppins,Arial,sans-serif",745);
-const quoteLineH=32;
-const quoteH=(quoteLines.length*quoteLineH)+58;
-const footerY=quoteY+quoteH+16;
-const footerH=84;
-const totalCanvasH=footerY+footerH+36;
-
-c.height=totalCanvasH;
-
-// Background gradient & glows
-const bg=ctx.createLinearGradient(0,0,900,totalCanvasH);
-bg.addColorStop(0,"#2b1836");
-bg.addColorStop(.52,"#4e2a66");
-bg.addColorStop(1,"#8f2948");
-ctx.fillStyle=bg;ctx.fillRect(0,0,900,totalCanvasH);
-
-ctx.fillStyle="rgba(255,167,152,.14)";
-ctx.beginPath();ctx.arc(820,120,220,0,Math.PI*2);ctx.fill();
-ctx.fillStyle="rgba(132,78,147,.24)";
-ctx.beginPath();ctx.arc(90,totalCanvasH-90,240,0,Math.PI*2);ctx.fill();
-
-// Top header
-drawLines(["MENOHELLO  ·  2026 UNWRAPPED"],48,46,"800 18px Poppins,Arial,sans-serif","#ffa798",24);
-
-// 1. Opening Edition Card + Large Trophy Overlapping Upper-Right Corner
-const heroGrad=ctx.createLinearGradient(45,openY,855,openY+openH);
-heroGrad.addColorStop(0,"#c03558");
-heroGrad.addColorStop(1,"#844e93");
-card(45,openY,810,openH,24,heroGrad,"rgba(255,233,229,.35)",true);
-drawLines(["2026 OPENING EDITION"],72,openY+22,"800 15px Poppins,Arial,sans-serif","#ffe9e5",20);
-const openTitleFit=fitTitleFont(finalResults.opening,36,26,685,"900");
-const afterOpenTitle=drawLines(openTitleFit.lines,72,openY+46,openTitleFit.font,"#ffffff",Math.round(openTitleFit.size*1.12));
-drawLines(layoutLines(finalResults.openingLine,"600 18px Poppins,Arial,sans-serif",710),72,Math.min(afterOpenTitle+8,openY+openH-34),"600 18px Poppins,Arial,sans-serif","#ffe9e5",24);
-
-ctx.save();
-ctx.translate(800,openY-3);
-ctx.rotate(12*Math.PI/180);
-ctx.shadowColor="rgba(20,10,28,.35)";
-ctx.shadowBlur=18;
-ctx.shadowOffsetY=6;
-ctx.font="96px Poppins,Arial,sans-serif";
-ctx.textAlign="center";
-ctx.textBaseline="middle";
-ctx.fillText("🏆",0,0);
-ctx.restore();
-
-// 2. Personality & Award Row
-card(45,rowY,395,rowH,22,"#ffe9e5","#f2c7c0",true);
-drawLines(["YEAR-END PERSONALITY"],70,rowY+24,"800 15px Poppins,Arial,sans-serif","#c03558",18);
-const pAfterTitle=drawLines(pTitleFit.lines,70,rowY+50,pTitleFit.font,"#2b1836",Math.round(pTitleFit.size*1.18));
-drawLines(pDescLines,70,pAfterTitle+12,"500 16px Poppins,Arial,sans-serif","#514852",23);
-
-card(460,rowY,395,rowH,22,"#eee5f1","#cbb5d6",true);
-drawLines(["NOT-SO-OFFICIAL AWARD"],485,rowY+24,"800 15px Poppins,Arial,sans-serif","#6b3fa0",18);
-const aAfterTitle=drawLines(aTitleFit.lines,485,rowY+50,aTitleFit.font,"#2b1836",Math.round(aTitleFit.size*1.18));
-drawLines(aDescLines,485,aAfterTitle+12,"500 16px Poppins,Arial,sans-serif","#514852",23);
-
-// 3. 2027 Forecast Banner
-card(45,fcY,810,fcH,22,"rgba(255,255,255,.13)","rgba(255,233,229,.28)",true);
-drawLines(["2027 FORECAST"],72,fcY+20,"800 15px Poppins,Arial,sans-serif","#ffa798",18);
-const fcAfterTitle=drawLines(fcTitleFit.lines,72,fcY+44,fcTitleFit.font,"#ffffff",Math.round(fcTitleFit.size*1.18));
-drawLines(fcDescLines,72,fcAfterTitle+10,"500 16.5px Poppins,Arial,sans-serif","#ffe9e5",24);
-
-// 4. Questionable Statistics & Unofficial Achievements Row
-card(45,midY,395,midH,22,"rgba(24,12,32,.72)","rgba(255,167,152,.35)",true);
-drawLines(["QUESTIONABLE STATISTICS"],70,midY+22,"800 15px Poppins,Arial,sans-serif","#ffa798",18);
-let curStatY=midY+52;
-statHeights.forEach(sh=>{
-  const afterVal=drawLines(sh.vFit.lines,70,curStatY,sh.vFit.font,"#ffffff",Math.round(sh.vFit.size*1.15));
-  drawLines(sh.lLines,70,afterVal+4,"800 12.5px Poppins,Arial,sans-serif","#ffd2cb",18);
-  curStatY+=sh.h;
-});
-
-card(460,midY,395,midH,22,"#fffdfc","#eadedb",true);
-drawLines(["UNOFFICIAL ACHIEVEMENTS"],485,midY+22,"800 15px Poppins,Arial,sans-serif","#c03558",18);
-let curAchY=midY+52;
-achBlocks.forEach(ab=>{
-  drawLines(ab.lines,485,curAchY,"600 16.5px Poppins,Arial,sans-serif","#28212b",23);
-  curAchY+=ab.h;
-});
-
-// 5. Yearbook Quote Card & Footer Bar
-card(45,quoteY,810,quoteH,22,"#f6e1e5","#e0b4c0",true);
-drawLines(["2026 YEARBOOK QUOTE"],72,quoteY+18,"800 15px Poppins,Arial,sans-serif","#8f2948",18);
-drawLines(quoteLines,72,quoteY+42,"800 26px Poppins,Arial,sans-serif","#2b1836",quoteLineH);
-
-card(45,footerY,810,footerH,20,"rgba(255,255,255,.11)","rgba(255,233,229,.22)");
-drawLines(["MENOHELLO.COM/UNWRAPPED"],72,footerY+18,"800 17px Poppins,Arial,sans-serif","#ffffff",22);
-drawLines(["WHAT EVEN WAS 2026?"],72,footerY+44,"600 14.5px Poppins,Arial,sans-serif","#ffd2cb",18);
-ctx.font="800 16px Poppins,Arial,sans-serif";
-ctx.fillStyle="#ffa798";
-ctx.textAlign="right";
-ctx.textBaseline="middle";
-ctx.fillText("#2026UNWRAPPED",828,footerY+footerH/2);
-ctx.textAlign="left";
-}
-
-function getShareText(){
-  const shareUrl="https://www.menohello.com/unwrapped";
-  const text="My 2026 Unwrapped: "+finalResults.personality[0]+" ("+finalResults.award[0]+"). 2027 forecast: "+finalResults.forecast[0]+" Unwrap yours: "+shareUrl;
-  return {shareUrl,text};
-}
-
-function downloadCardPng(){
-  drawShareCard();
-  const c=$("shareCanvas");
-  const link=document.createElement("a");
-  link.download="menohello-2026-unwrapped.png";
-  link.href=c.toDataURL("image/png");
-  link.click();
-  $("shareFeedback").textContent="Saved menohello-2026-unwrapped.png!";
-}
-
-$("downloadBtn").addEventListener("click",downloadCardPng);
+const SHARE_URL="https://www.menohello.com/unwrapped";
+const SHARE_MESSAGE="I just unwrapped my 2026. 😂\n\nApparently, my year had a personality. Find out what yours says about you!\n\nTake the 10-question quiz:\n"+SHARE_URL;
 
 $("shareBtn").addEventListener("click",async()=>{
-  drawShareCard();
-  const {shareUrl,text}=getShareText();
-
-  let copied=false;
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    try{
-      await navigator.clipboard.writeText(text);
-      copied=true;
-    }catch(e){}
-  }
-
   if(navigator.share){
     try{
       await navigator.share({
         title:"2026 Unwrapped | MenoHello",
-        text:text,
-        url:shareUrl
+        text:"I just unwrapped my 2026. 😂\n\nApparently, my year had a personality. Find out what yours says about you!\n\nTake the 10-question quiz:",
+        url:SHARE_URL
       });
-      $("shareFeedback").textContent=copied
-        ?"Shared link + message (also copied to clipboard)!"
-        :"Shared link + message!";
+      $("shareFeedback").textContent="Thanks for sharing!";
       return;
     }catch(err){
-      if(err&&err.name==="AbortError"){
-        $("shareFeedback").textContent=copied
-          ?"Share canceled — link & message copied to clipboard: "+shareUrl
-          :"Share canceled.";
-        return;
-      }
+      if(err&&err.name==="AbortError")return;
     }
   }
 
-  $("shareFeedback").textContent=copied
-    ?"Link & message copied to clipboard! Paste anywhere to share: "+shareUrl
-    :"Copy & share this link: "+shareUrl;
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(SHARE_MESSAGE);
+      $("shareFeedback").textContent="Your message and link are copied. Paste them into a text or post to share!";
+    }else{
+      $("shareFeedback").textContent="Copy this link to share: "+SHARE_URL;
+    }
+  }catch(err){
+    $("shareFeedback").textContent="Copy this link to share: "+SHARE_URL;
+  }
 });
 
 $("restartBtn").addEventListener("click",()=>{show("welcome");});
