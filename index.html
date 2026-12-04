@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fffdfc">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 Unwrapped | MenoHello">
+<meta property="og:description" content="I just unwrapped my 2026. Find out what your year says about you with the 10-question MenoHello Unwrapped quiz.">
+<meta property="og:url" content="https://www.menohello.com/unwrapped">
+<meta property="og:image" content="https://img.mailinblue.com/9419935/images/content_library/original/6b12ce7f86bd1a4955a9f296.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 Unwrapped | MenoHello">
+<meta name="twitter:description" content="Take the 10-question MenoHello Unwrapped quiz and find out what your year says about you.">
+<meta name="twitter:image" content="https://img.mailinblue.com/9419935/images/content_library/original/6b12ce7f86bd1a4955a9f296.png">
 <title>2026 Unwrapped | MenoHello</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
@@ -241,7 +250,7 @@ main{width:min(100% - 36px,850px);margin:0 auto;flex:1;display:flex;align-items:
 <div class="share-copy"><p class="kicker">That's a wrap</p><h2>Your year. Your story. Unwrapped.</h2><p>Share your card + link with your friends.</p></div>
 <div class="share-card"><canvas id="shareCanvas" width="900" height="1400"></canvas></div>
 <div class="share-actions">
-<button class="btn" id="shareBtn" type="button">Share Card &amp; Link</button>
+<button class="btn" id="shareBtn" type="button">Share Unwrapped</button>
 
 
 <button class="text-btn" id="restartBtn" type="button">Start over ↻</button>
@@ -596,19 +605,20 @@ ctx.textAlign="left";
 
 function getShareText(){
   const shareUrl="https://www.menohello.com/unwrapped";
-  const text="My 2026 Unwrapped: "+finalResults.personality[0]+" ("+finalResults.award[0]+"). 2027 forecast: "+finalResults.forecast[0]+" Unwrap yours: "+shareUrl;
-  return {shareUrl,text};
+  const message="I just unwrapped my 2026. 😂\\n\\nApparently, my year had a personality. Find out what yours says about you!\\n\\nTake the 10-question quiz:";
+  const clipboardText=message+"\\n"+shareUrl;
+  return {shareUrl,message,clipboardText};
 }
 
 
 $("shareBtn").addEventListener("click",async()=>{
   drawShareCard();
-  const {shareUrl,text}=getShareText();
+  const {shareUrl,message,clipboardText}=getShareText();
 
   let copied=false;
   if(navigator.clipboard&&navigator.clipboard.writeText){
     try{
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(clipboardText);
       copied=true;
     }catch(e){}
   }
@@ -617,17 +627,17 @@ $("shareBtn").addEventListener("click",async()=>{
     try{
       await navigator.share({
         title:"2026 Unwrapped | MenoHello",
-        text:text,
+        text:message,
         url:shareUrl
       });
       $("shareFeedback").textContent=copied
-        ?"Shared link + message (also copied to clipboard)!"
-        :"Shared link + message!";
+        ?"Shared Unwrapped (also copied to clipboard)!"
+        :"Shared Unwrapped!";
       return;
     }catch(err){
       if(err&&err.name==="AbortError"){
         $("shareFeedback").textContent=copied
-          ?"Share canceled — link & message copied to clipboard: "+shareUrl
+          ?"Share canceled — message and link copied to clipboard."
           :"Share canceled.";
         return;
       }
@@ -635,8 +645,8 @@ $("shareBtn").addEventListener("click",async()=>{
   }
 
   $("shareFeedback").textContent=copied
-    ?"Link & message copied to clipboard! Paste anywhere to share: "+shareUrl
-    :"Copy & share this link: "+shareUrl;
+    ?"Share message and link copied to clipboard! Paste into your text app."
+    :"Unable to copy automatically. Please copy the quiz link: "+shareUrl;
 });
 
 $("restartBtn").addEventListener("click",()=>{show("welcome");});
