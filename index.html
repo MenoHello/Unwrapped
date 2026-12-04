@@ -556,5 +556,52 @@ $("shareBtn").addEventListener("click",async()=>{
 $("restartBtn").addEventListener("click",()=>{show("welcome");});
 })();
 </script>
+  <script>
+(function () {
+  "use strict";
+  const PARENT_ORIGIN = "*"; // Or lock to your exact Pixpa URL, e.g. "https://www.menohello.com"
+
+  function reportHeight() {
+    const app = document.querySelector(".app");
+    const docEl = document.documentElement;
+    const body = document.body;
+
+    const height = Math.max(
+      app ? app.scrollHeight : 0,
+      body ? body.scrollHeight : 0,
+      docEl ? docEl.scrollHeight : 0
+    );
+
+    if (window.parent && window.parent !== window && height > 0) {
+      window.parent.postMessage(
+        { type: "MENOHELLO_RESIZE", height: height + 16 },
+        PARENT_ORIGIN
+      );
+    }
+  }
+
+  window.addEventListener("load", function () {
+    reportHeight();
+    setTimeout(reportHeight, 150);
+    setTimeout(reportHeight, 500);
+  });
+
+  window.addEventListener("resize", reportHeight);
+
+  if (typeof ResizeObserver !== "undefined") {
+    const ro = new ResizeObserver(function () {
+      requestAnimationFrame(reportHeight);
+    });
+    if (document.body) ro.observe(document.body);
+    const appEl = document.querySelector(".app");
+    if (appEl) ro.observe(appEl);
+  }
+
+  document.addEventListener("click", function () {
+    setTimeout(reportHeight, 60);
+    setTimeout(reportHeight, 420);
+  });
+})();
+</script>
 </body>
 </html>
