@@ -238,12 +238,12 @@ main{width:min(100% - 36px,850px);margin:0 auto;flex:1;display:flex;align-items:
 </section>
 <section class="screen" id="share">
 <div class="share-layout">
-<div class="share-copy"><p class="kicker">That's a wrap</p><h2>Your year. Your story. Unwrapped.</h2><p>Share your card + link with your friends, or save the PNG to post on your feed or story.</p></div>
+<div class="share-copy"><p class="kicker">That's a wrap</p><h2>Your year. Your story. Unwrapped.</h2><p>Share your card + link with your friends.</p></div>
 <div class="share-card"><canvas id="shareCanvas" width="900" height="1400"></canvas></div>
 <div class="share-actions">
 <button class="btn" id="shareBtn" type="button">Share Card &amp; Link</button>
-<button class="btn secondary" id="downloadBtn" type="button">Download PNG</button>
-<a class="share-link" href="https://www.menohello.com/unwrapped" target="_blank" rel="noopener noreferrer">www.menohello.com/unwrapped</a>
+
+
 <button class="text-btn" id="restartBtn" type="button">Start over ↻</button>
 </div>
 <div class="share-feedback" id="shareFeedback" role="status"></div>
@@ -600,17 +600,6 @@ function getShareText(){
   return {shareUrl,text};
 }
 
-function downloadCardPng(){
-  drawShareCard();
-  const c=$("shareCanvas");
-  const link=document.createElement("a");
-  link.download="menohello-2026-unwrapped.png";
-  link.href=c.toDataURL("image/png");
-  link.click();
-  $("shareFeedback").textContent="Saved menohello-2026-unwrapped.png!";
-}
-
-$("downloadBtn").addEventListener("click",downloadCardPng);
 
 $("shareBtn").addEventListener("click",async()=>{
   drawShareCard();
