@@ -196,9 +196,10 @@ main{width:min(100% - 36px,850px);margin:auto;flex:1;display:flex;align-items:ce
   .topbar{padding:16px 0}
   main{padding:20px 0 20px}
   .result-slide{min-height:360px}
-  .result-slide.stats h2{padding-right:64px}
-  .trophy-badge{width:52px;height:52px;font-size:26px;border-radius:16px;top:20px;right:20px}
-  .stats-grid{grid-template-columns:1fr}
+  .result-slide.stats h2{padding-right:76px;margin-bottom:16px}
+  .trophy-badge{width:60px;height:60px;font-size:30px;border-radius:18px;top:20px;right:18px}
+  .stats-grid{grid-template-columns:1fr;gap:10px}
+  .stat-tile{min-height:auto;justify-content:flex-start;gap:6px;padding:13px 14px}
   .achievement-list{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
@@ -298,8 +299,8 @@ const forecasts=[
 ["THRIVING ON YOUR OWN TERMS—NO PERMISSION NEEDED","Your life. Your rules. Your timeline."]
 ];
 const statistics=[
-{value:"Retired",label:"GIVE-A-DAMN LEVEL",group:"give"},{value:"On vacation",label:"GIVE-A-DAMN LEVEL",group:"give"},{value:"0.5 remaining",label:"I GIVE-A-DAMNS",group:"give"},
-{value:"∞",label:"PLOT TWISTS SURVIVED",group:"plot"},{value:"Low power mode",label:"SOCIAL BATTERY",group:"social"},{value:"Too many to count",label:"3 A.M. WAKEUPS",group:"wakeups"},{value:"12",label:"NIGHT-SWEAT SHEET CHANGES",group:"sweats"},{value:"In progress (please hold)",label:"PERSONAL GROWTH",group:"growth"},{value:"Next of kin",label:"GOOGLE DEPENDENCE",group:"google"},
+{value:"Retired",label:"GIVE-A-DAMN LEVEL",group:"give"},{value:"On vacation",label:"GIVE-A-DAMN LEVEL",group:"give"},{value:"0.5 remaining",label:"ZERO",group:"give"},
+{value:"Beyond measure",label:"PLOT TWISTS SURVIVED",group:"plot"},{value:"Low power mode",label:"SOCIAL BATTERY",group:"social"},{value:"Too many to count",label:"3 A.M. WAKEUPS",group:"wakeups"},{value:"12",label:"NIGHT-SWEAT SHEET CHANGES",group:"sweats"},{value:"In progress (please hold)",label:"PERSONAL GROWTH",group:"growth"},{value:"Next of kin",label:"GOOGLE DEPENDENCE",group:"google"},
 {value:"2%",label:"PATIENCE REMAINING",group:"patience"},{value:"17%",label:"PATIENCE REMAINING",group:"patience"},{value:"46%",label:"PATIENCE REMAINING",group:"patience"},{value:"Surprisingly intact",label:"PATIENCE REMAINING",group:"patience"},
 {value:"37",label:"MENTAL TABS OPEN",group:"tabs"},{value:"86",label:"MENTAL TABS OPEN",group:"tabs"},{value:"Too many to count",label:"MENTAL TABS OPEN",group:"tabs"}
 ];
@@ -440,7 +441,7 @@ ctx.fillText("🏆",0,2);
 ctx.restore();
 
 // Hero Opening Card
-card(45,112,810,192,24,"linear-gradient(135deg,#c03558,#844e93)","#ffa798",true);
+card(45,112,810,192,24,"#c03558","#ffa798",true);
 const heroGrad=ctx.createLinearGradient(45,112,855,304);
 heroGrad.addColorStop(0,"#c03558");
 heroGrad.addColorStop(1,"#844e93");
