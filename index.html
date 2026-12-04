@@ -4,15 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fffdfc">
-<meta property="og:type" content="website">
-<meta property="og:title" content="2026 Unwrapped | MenoHello">
-<meta property="og:description" content="Take the MenoHello Unwrapped 2026 quiz! Answer 10 fun questions to reveal your year-end personality, unofficial award, questionable stats, and 2027 forecast.">
-<meta property="og:url" content="https://www.menohello.com/unwrapped">
-<meta property="og:image" content="https://img.mailinblue.com/9419935/images/content_library/original/6b12ce7f86bd1a4955a9f296.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="2026 Unwrapped | MenoHello">
-<meta name="twitter:description" content="Take the MenoHello Unwrapped 2026 quiz! Answer 10 fun questions to reveal your year-end personality, unofficial award, questionable stats, and 2027 forecast.">
-<meta name="twitter:image" content="https://img.mailinblue.com/9419935/images/content_library/original/6b12ce7f86bd1a4955a9f296.png">
 <title>2026 Unwrapped | MenoHello</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
@@ -250,7 +241,7 @@ main{width:min(100% - 36px,850px);margin:0 auto;flex:1;display:flex;align-items:
 <div class="share-copy"><p class="kicker">That's a wrap</p><h2>Your year. Your story. Unwrapped.</h2><p>Share your card + link with your friends, or save the PNG to post on your feed or story.</p></div>
 <div class="share-card"><canvas id="shareCanvas" width="900" height="1400"></canvas></div>
 <div class="share-actions">
-<button class="btn" id="shareBtn" type="button">Share Unwrapped</button>
+<button class="btn" id="shareBtn" type="button">Share Card &amp; Link</button>
 <button class="btn secondary" id="downloadBtn" type="button">Download PNG</button>
 <a class="share-link" href="https://www.menohello.com/unwrapped" target="_blank" rel="noopener noreferrer">www.menohello.com/unwrapped</a>
 <button class="text-btn" id="restartBtn" type="button">Start over ↻</button>
@@ -605,9 +596,8 @@ ctx.textAlign="left";
 
 function getShareText(){
   const shareUrl="https://www.menohello.com/unwrapped";
-  const text="I just unwrapped my 2026. 😂\n\nApparently, my year had a personality. Find out what yours says about you!\n\nTake the 10-question quiz:\n"+shareUrl;
-  const message="I just unwrapped my 2026. 😂\n\nApparently, my year had a personality. Find out what yours says about you!\n\nTake the 10-question quiz:";
-  return {shareUrl,text,message};
+  const text="My 2026 Unwrapped: "+finalResults.personality[0]+" ("+finalResults.award[0]+"). 2027 forecast: "+finalResults.forecast[0]+" Unwrap yours: "+shareUrl;
+  return {shareUrl,text};
 }
 
 function downloadCardPng(){
@@ -624,32 +614,40 @@ $("downloadBtn").addEventListener("click",downloadCardPng);
 
 $("shareBtn").addEventListener("click",async()=>{
   drawShareCard();
-  const {shareUrl,text,message}=getShareText();
+  const {shareUrl,text}=getShareText();
+
+  let copied=false;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    try{
+      await navigator.clipboard.writeText(text);
+      copied=true;
+    }catch(e){}
+  }
 
   if(navigator.share){
     try{
       await navigator.share({
         title:"2026 Unwrapped | MenoHello",
-        text:message,
+        text:text,
         url:shareUrl
       });
-      $("shareFeedback").textContent="Thanks for sharing!";
+      $("shareFeedback").textContent=copied
+        ?"Shared link + message (also copied to clipboard)!"
+        :"Shared link + message!";
       return;
     }catch(err){
-      if(err&&err.name==="AbortError")return;
+      if(err&&err.name==="AbortError"){
+        $("shareFeedback").textContent=copied
+          ?"Share canceled — link & message copied to clipboard: "+shareUrl
+          :"Share canceled.";
+        return;
+      }
     }
   }
 
-  try{
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      await navigator.clipboard.writeText(text);
-      $("shareFeedback").textContent="Your message and link are copied. Paste them into a text or post to share!";
-    }else{
-      $("shareFeedback").textContent="Copy this link to share: "+shareUrl;
-    }
-  }catch(err){
-    $("shareFeedback").textContent="Copy this link to share: "+shareUrl;
-  }
+  $("shareFeedback").textContent=copied
+    ?"Link & message copied to clipboard! Paste anywhere to share: "+shareUrl
+    :"Copy & share this link: "+shareUrl;
 });
 
 $("restartBtn").addEventListener("click",()=>{show("welcome");});
