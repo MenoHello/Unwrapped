@@ -560,58 +560,54 @@ $("restartBtn").addEventListener("click",()=>{show("welcome");});
 (function () {
   "use strict";
   const PARENT_ORIGIN = "https://www.menohello.com";
-  let seq = 0;
+  let lastSent = 0;
+  let timer = null;
+
+  function measureContentHeight() {
+    const app = document.querySelector(".app");
+    const activeScreen = document.querySelector(".screen.active");
+    const header = document.querySelector(".topbar");
+    const footer = document.querySelector(".footer");
+
+    const headerH = header ? header.getBoundingClientRect().height : 0;
+    const activeH = activeScreen ? activeScreen.getBoundingClientRect().height : 0;
+    const footerH = footer ? footer.getBoundingClientRect().height : 0;
+
+    // Sum visible parts plus vertical padding/margins rather than viewport-inflated scrollHeight
+    const stackedHeight = Math.ceil(headerH + activeH + footerH + 96);
+    const appHeight = app ? Math.ceil(app.scrollHeight) : 0;
+
+    return Math.min(Math.max(stackedHeight, 560), appHeight || stackedHeight, 2400);
+  }
 
   function sendHeight() {
-    const app = document.querySelector(".app");
-    const footer = document.querySelector(".footer");
-    const appBottom = app ? app.getBoundingClientRect().bottom : 0;
-    const footerBottom = footer ? footer.getBoundingClientRect().bottom : 0;
-    const topOffset = document.documentElement.getBoundingClientRect().top;
+    const height = measureContentHeight();
+    if (!window.parent || window.parent === window || !height) return;
+    if (Math.abs(height - lastSent) < 8) return;
 
-    const measuredBottom = Math.max(appBottom, footerBottom);
-    const rectHeight = measuredBottom > 0 ? Math.ceil(measuredBottom - topOffset) : 0;
-    const scrollHeight = Math.max(
-      app ? app.scrollHeight : 0,
-      document.body ? document.body.scrollHeight : 0,
-      document.documentElement ? document.documentElement.scrollHeight : 0
+    lastSent = height;
+    window.parent.postMessage(
+      { type: "setUnwrappedHeight", height: height },
+      PARENT_ORIGIN
     );
-
-    const finalHeight = Math.max(rectHeight, scrollHeight);
-    if (window.parent && window.parent !== window && finalHeight > 0) {
-      seq += 1;
-      window.parent.postMessage(
-        { type: "setUnwrappedHeight", height: finalHeight + 36, seq: seq },
-        PARENT_ORIGIN
-      );
-    }
   }
 
-  function scheduleBursts() {
-    requestAnimationFrame(function () {
+  function scheduleSend() {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
       requestAnimationFrame(sendHeight);
-    });
-    setTimeout(sendHeight, 120);
+    }, 80);
+  }
+
+  window.addEventListener("load", function () {
+    scheduleSend();
     setTimeout(sendHeight, 350);
-    setTimeout(sendHeight, 750);
-  }
-
-  window.addEventListener("load", scheduleBursts);
-  window.addEventListener("resize", scheduleBursts);
-  document.addEventListener("click", scheduleBursts);
-
-  if (typeof ResizeObserver !== "undefined") {
-    const ro = new ResizeObserver(function () {
-      requestAnimationFrame(sendHeight);
-    });
-    if (document.body) ro.observe(document.body);
-    const appEl = document.querySelector(".app");
-    if (appEl) ro.observe(appEl);
-  }
-
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(scheduleBursts);
-  }
+  });
+  window.addEventListener("resize", scheduleSend);
+  document.addEventListener("click", function () {
+    scheduleSend();
+    setTimeout(sendHeight, 380);
+  });
 })();
 </script>
 </body>
