@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fffdfc">
 <meta property="og:type" content="website">
-<meta property="og:title" content="2026 Unwrapped | MenoHello">
+<meta property="og:title" content="MenoHello Unwrapped: Your 2026 Year in Review Quiz">
 <meta property="og:description" content="I just unwrapped my 2026. Find out what your year says about you with the 10-question MenoHello Unwrapped quiz.">
 <meta property="og:url" content="https://www.menohello.com/unwrapped">
 <meta property="og:image" content="https://img.mailinblue.com/9419935/images/content_library/original/6b12ce7f86bd1a4955a9f296.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="2026 Unwrapped | MenoHello">
+<meta name="twitter:title" content="MenoHello Unwrapped: Your 2026 Year in Review Quiz">
 <meta name="twitter:description" content="Take the 10-question MenoHello Unwrapped quiz and find out what your year says about you.">
 <meta name="twitter:image" content="https://img.mailinblue.com/9419935/images/content_library/original/6b12ce7f86bd1a4955a9f296.png">
-<title>2026 Unwrapped | MenoHello</title>
+<title>MenoHello Unwrapped: Your 2026 Year in Review Quiz</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
 :root{--paper:#fffdfc;--peach:#ffe9e5;--coral:#ffa798;--berry:#c03558;--plum:#844e93;--purple:#6b3fa0;--ink:#28212b;--muted:#746b75;--line:#eadedb}
@@ -604,49 +604,42 @@ ctx.textAlign="left";
 }
 
 function getShareText(){
-  const shareUrl="https://www.menohello.com/unwrapped";
-  const message="I just unwrapped my 2026. 😂\n\nApparently, my year had a personality. Find out what yours says about you!\n\nTake the 10-question quiz:";
-  const clipboardText=message+"\n"+shareUrl;
-  return {shareUrl,message,clipboardText};
+  return {
+    shareUrl:"https://www.menohello.com/unwrapped",
+    title:"MenoHello Unwrapped: Your 2026 Year in Review Quiz"
+  };
 }
-
 
 $("shareBtn").addEventListener("click",async()=>{
   drawShareCard();
-  const {shareUrl,message,clipboardText}=getShareText();
+  const {shareUrl,title}=getShareText();
 
-  let copied=false;
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    try{
-      await navigator.clipboard.writeText(clipboardText);
-      copied=true;
-    }catch(e){}
-  }
-
+  // Open the native share sheet first. This lets the receiving app create
+  // its normal website preview from the page's Open Graph metadata.
   if(navigator.share){
     try{
-      await navigator.share({
-        title:"2026 Unwrapped | MenoHello",
-        text:message,
-        url:shareUrl
-      });
-      $("shareFeedback").textContent=copied
-        ?"Shared Unwrapped (also copied to clipboard)!"
-        :"Shared Unwrapped!";
+      await navigator.share({title,url:shareUrl});
+      $("shareFeedback").textContent="Thanks for sharing MenoHello Unwrapped!";
       return;
     }catch(err){
       if(err&&err.name==="AbortError"){
-        $("shareFeedback").textContent=copied
-          ?"Share canceled — message and link copied to clipboard."
-          :"Share canceled.";
+        $("shareFeedback").textContent="Share canceled.";
         return;
       }
     }
   }
 
-  $("shareFeedback").textContent=copied
-    ?"Share message and link copied to clipboard! Paste into your text app."
-    :"Unable to copy automatically. Please copy the quiz link: "+shareUrl;
+  // Clipboard is only a fallback when native sharing is unavailable.
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(shareUrl);
+      $("shareFeedback").textContent="Quiz link copied! Paste it into your text app.";
+    }else{
+      $("shareFeedback").textContent="Your browser doesn't support automatic sharing. Please copy the quiz link: "+shareUrl;
+    }
+  }catch(err){
+    $("shareFeedback").textContent="Unable to copy automatically. Please copy the quiz link: "+shareUrl;
+  }
 });
 
 $("restartBtn").addEventListener("click",()=>{show("welcome");});
