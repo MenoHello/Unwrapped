@@ -556,51 +556,62 @@ $("shareBtn").addEventListener("click",async()=>{
 $("restartBtn").addEventListener("click",()=>{show("welcome");});
 })();
 </script>
-  <script>
+<script>
 (function () {
   "use strict";
-  const PARENT_ORIGIN = "https://www.menohello.com/unwrapped"; // Or lock to your exact Pixpa URL, e.g. "https://www.menohello.com"
+  const PARENT_ORIGIN = "https://www.menohello.com";
+  let seq = 0;
 
-  function reportHeight() {
+  function sendHeight() {
     const app = document.querySelector(".app");
-    const docEl = document.documentElement;
-    const body = document.body;
+    const footer = document.querySelector(".footer");
+    const appBottom = app ? app.getBoundingClientRect().bottom : 0;
+    const footerBottom = footer ? footer.getBoundingClientRect().bottom : 0;
+    const topOffset = document.documentElement.getBoundingClientRect().top;
 
-    const height = Math.max(
+    const measuredBottom = Math.max(appBottom, footerBottom);
+    const rectHeight = measuredBottom > 0 ? Math.ceil(measuredBottom - topOffset) : 0;
+    const scrollHeight = Math.max(
       app ? app.scrollHeight : 0,
-      body ? body.scrollHeight : 0,
-      docEl ? docEl.scrollHeight : 0
+      document.body ? document.body.scrollHeight : 0,
+      document.documentElement ? document.documentElement.scrollHeight : 0
     );
 
-    if (window.parent && window.parent !== window && height > 0) {
+    const finalHeight = Math.max(rectHeight, scrollHeight);
+    if (window.parent && window.parent !== window && finalHeight > 0) {
+      seq += 1;
       window.parent.postMessage(
-        { type: "MENOHELLO_RESIZE", height: height + 16 },
+        { type: "setUnwrappedHeight", height: finalHeight + 36, seq: seq },
         PARENT_ORIGIN
       );
     }
   }
 
-  window.addEventListener("load", function () {
-    reportHeight();
-    setTimeout(reportHeight, 150);
-    setTimeout(reportHeight, 500);
-  });
+  function scheduleBursts() {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(sendHeight);
+    });
+    setTimeout(sendHeight, 120);
+    setTimeout(sendHeight, 350);
+    setTimeout(sendHeight, 750);
+  }
 
-  window.addEventListener("resize", reportHeight);
+  window.addEventListener("load", scheduleBursts);
+  window.addEventListener("resize", scheduleBursts);
+  document.addEventListener("click", scheduleBursts);
 
   if (typeof ResizeObserver !== "undefined") {
     const ro = new ResizeObserver(function () {
-      requestAnimationFrame(reportHeight);
+      requestAnimationFrame(sendHeight);
     });
     if (document.body) ro.observe(document.body);
     const appEl = document.querySelector(".app");
     if (appEl) ro.observe(appEl);
   }
 
-  document.addEventListener("click", function () {
-    setTimeout(reportHeight, 60);
-    setTimeout(reportHeight, 420);
-  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(scheduleBursts);
+  }
 })();
 </script>
 </body>
