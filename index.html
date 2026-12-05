@@ -193,6 +193,15 @@ main{width:min(100% - 36px,850px);margin:0 auto;flex:1;display:flex;align-items:
 .slide-nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
 .slide-count{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .share-layout{display:flex;flex-direction:column;align-items:center;gap:18px;max-width:760px;margin:0 auto}.share-copy{text-align:center;width:100%}.share-copy h2{font-size:clamp(36px,6vw,58px);line-height:1;letter-spacing:-.06em;text-transform:uppercase;margin:0 0 18px}.share-copy p{color:var(--muted);font-size:14px;line-height:1.8}.share-card{width:min(100%,520px);max-width:520px;margin:0 auto;aspect-ratio:9/14;border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(51,32,62,.2);background:#33203e}.share-card canvas{width:100%;height:100%;display:block}.share-link{font-size:12px;color:var(--berry);overflow-wrap:anywhere;margin:0;font-weight:700}.share-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}.share-feedback{min-height:20px;text-align:center;font-size:12px;font-weight:700;color:var(--purple);margin-top:4px}
+.share-cta {
+  margin: 0;
+  max-width: 520px;
+  text-align: center;
+  color: var(--berry);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}  
 .footer{padding:10px 18px 18px;text-align:center;color:#968b94;font-size:10px;letter-spacing:.06em}
 .footer strong{color:var(--berry)}
 .app:before{display:block}
@@ -254,8 +263,12 @@ main{width:min(100% - 36px,850px);margin:0 auto;flex:1;display:flex;align-items:
 <div class="share-layout">
 <div class="share-copy"><p class="kicker">That's a wrap</p><h2>Your year. Your story. Unwrapped.</h2></div>
 <div class="share-card"><canvas id="shareCanvas" width="900" height="1400"></canvas></div>
-<div class="share-actions">
 
+<p class="share-cta">
+  Share your card and compare whose year went more off-script.
+</p>
+  
+<div class="share-actions">
 <button class="btn" id="shareBtn" type="button">Share Unwrapped</button>
 
 
@@ -290,7 +303,7 @@ const openingNames=[
 "THE ENDURANCE EDITION",         // 3: STILL STANDING
 "THE DO-NOT-DISTURB EDITION",    // 4: LOW-BATTERY VIP
 "THE INNER-CIRCLE EDITION",      // 5: SELECTIVE SOCIALITE
-"THE OVERFLOWING-MIND EDITION",  // 6: MENTAL TAB MAXIMIST
+"THE OVERFLOWING-MIND EDITION",  // 6: MENTAL TAB MAXIMALIST
 "THE NEW-CHAPTER EDITION"        // 7: MAIN CHARACTER ERA
 ];
 const openingLines=[
@@ -300,7 +313,7 @@ const openingLines=[
 ["YOU GOT KNOCKED OFF COURSE.","YOU FOUND YOUR WAY BACK."],            // 3: STILL STANDING
 ["YOUR ENERGY HAD TERMS AND CONDITIONS.","FAIR ENOUGH."],               // 4: LOW-BATTERY VIP
 ["CURATED GUEST LIST ONLY.","AND ZERO REGRETS."],                      // 5: SELECTIVE SOCIALITE
-["BRAIN STORAGE: FULL.","STILL MADE IT TO DECEMBER."],                 // 6: MENTAL TAB MAXIMIST
+["BRAIN STORAGE: FULL.","STILL MADE IT TO DECEMBER."],                 // 6: MENTAL TAB MAXIMALIST
 ["A FEW QUESTIONABLE MOMENTS.","AN EXCELLENT ATTITUDE."]              // 7: MAIN CHARACTER ERA
 ];
 const personalities=[
@@ -310,7 +323,7 @@ const personalities=[
 ["STILL STANDING","You outlasted every curveball and kept your footing.","This year tested your endurance, and you answered by doing what you could with what you had."],
 ["LOW-BATTERY VIP","Your social battery ran at 12%—and you stopped apologizing for it.","You protected your peace, skipped the 8 p.m. events, and embraced staying home without guilt."],
 ["SELECTIVE SOCIALITE","Your social calendar has a velvet rope. Not everyone makes the cut.","You enjoy good company, big laughs, and the right plans in small, carefully selected doses."],
-["MENTAL TAB MAXIMIST","Running on 37 open mental tabs and a vow to write things down.","You spent the year finding shortcuts, surviving brain fog, and wondering why you opened the fridge."],
+["MENTAL TAB MAXIMALIST","Running on 37 open mental tabs and a vow to write things down.","You spent the year finding shortcuts, surviving brain fog, and wondering why you opened the fridge."],
 ["MAIN CHARACTER ERA","You stopped waiting for the green light and took the lead.","You stopped waiting for the perfect time, cleared out old baggage, and set your sights ahead."]
 ];
 const awards=[
@@ -320,7 +333,7 @@ const awards=[
 ["THE PROFESSIONAL PLATE SPINNER","Running on iced coffee and optimism. You adapted. You kept going."], // 3: STILL STANDING
 ["THE COUCH-CHAMPION TROPHY","You mastered the art of protecting your peace and declining invitations without writing a dissertation."], // 4: LOW-BATTERY VIP
 ["THE INNER-CIRCLE FAVORITE","Showed up with great energy when the plans actually made sense—and politely skipped the rest."], // 5: SELECTIVE SOCIALITE
-["THE RABBIT-HOLE NAVIGATOR","Followed every curious thread, remembered everyone's birthdays, and still made it to the finish line."], // 6: MENTAL TAB MAXIMIST
+["THE RABBIT-HOLE NAVIGATOR","Followed every curious thread, remembered everyone's birthdays, and still made it to the finish line."], // 6: MENTAL TAB MAXIMALIST
 ["THE SPOTLIGHT STEALER","Stopped waiting for permission and started making yourself a priority."] // 7: MAIN CHARACTER ERA
 ];
 
@@ -331,7 +344,7 @@ const forecasts=[
 ["SUSPICIOUSLY ORGANIZED BY Q2, DELIGHTFULLY HUMAN BY Q4","A little more steady footing, a lot more comfort with imperfection."], // 3: STILL STANDING
 ["MASTERING THE ART OF THE STRATEGIC NAP","It's a non-negotiable."], // 4: LOW-BATTERY VIP
 ["MORE FUN. FEWER OBLIGATIONS.","A little more room for the things—and people—you actually enjoy."], // 5: SELECTIVE SOCIALITE
-["STILL OPENING 37 TABS, JUST CLOSING THEM FASTER","Fewer mental clutter loops and a stronger habit of writing things down."], // 6: MENTAL TAB MAXIMIST
+["STILL OPENING 37 TABS, JUST CLOSING THEM FASTER","Fewer mental clutter loops and a stronger habit of writing things down."], // 6: MENTAL TAB MAXIMALIST
 ["THRIVING ON YOUR OWN TERMS—NO PERMISSION NEEDED","Your life. Your rules. Your timeline."] // 7: MAIN CHARACTER ERA
 ];
 
@@ -380,69 +393,50 @@ while(chosen.length<count){const available=items.filter(item=>!used.has(item.gro
 return chosen;
 }
 function buildResults(){
-const a=answers,scores=Array(8).fill(1),add=(type,points)=>scores[type]+=points;
 
-// 0: PLOT TWIST CERTIFIED
-if(a[0]===0)add(0,3);
-if(a[4]===3)add(0,2);
-if(a[6]===5)add(0,2);
-if(a[8]===0||a[8]===5)add(0,2);
-if(a[9]===0)add(0,1);
+const a = answers;
+const scores = Array(8).fill(1);
 
-// 1: BOUNDARY ARCHITECT
-if(a[2]===4)add(1,2);
-if(a[4]===0||a[4]===1)add(1,2);
-if(a[5]===2)add(1,2);
-if(a[6]===1)add(1,2);
-if(a[7]===4)add(1,1);
+// Personality indexes:
+// 0 = Plot Twist Certified
+// 1 = Boundary Architect
+// 2 = Beautifully Unscripted
+// 3 = Still Standing
+// 4 = Low-Battery VIP
+// 5 = Selective Socialite
+// 6 = Mental Tab Maximalist
+// 7 = Main Character Era
 
-// 2: BEAUTIFULLY UNSCRIPTED
-if(a[0]===1||a[0]===5)add(2,2);
-if(a[2]===1)add(2,2);
-if(a[4]===2)add(2,2);
-if(a[5]===4)add(2,2);
-if(a[8]===1)add(2,1);
+// Each row represents a question.
+// Each number represents the personality assigned to that answer.
+const answerPersonalityMap = [
+  [0, 2, 3, 2, 3, 2], // Q1
+  [3, 6, 6, 5, 7, 6], // Q2
+  [0, 2, 1, 7, 1, 4], // Q3
+  [5, 5, 1, 4, 2, 5], // Q4
+  [1, 1, 3, 2, 3, 7], // Q5
+  [7, 6, 1, 7, 2, 3], // Q6
+  [5, 1, 6, 7, 6, 0], // Q7
+  [6, 0, 2, 7, 1, 4], // Q8
+  [0, 6, 3, 6, 0, 0], // Q9
+  [0, 3, 7, 2, 5, 6]  // Q10
+];
 
-// 3: STILL STANDING
-if(a[0]===2||a[0]===4)add(3,2);
-if(a[4]===4)add(3,2);
-if(a[5]===0)add(3,2);
-if(a[7]===0)add(3,2);
-if(a[8]===2)add(3,1);
-if(a[9]===1)add(3,1);
+// Award 2 points for each selected answer.
+a.forEach((answerIndex, questionIndex) => {
+  const personality = answerPersonalityMap[questionIndex][answerIndex];
+  scores[personality] += 2;
+});
 
-// 4: LOW-BATTERY VIP
-if(a[2]===2)add(4,2);
-if(a[3]===1||a[3]===3)add(4,2);
-if(a[5]===3)add(4,2);
-if(a[6]===0)add(4,2);
-if(a[7]===5)add(4,1);
-if(a[8]===4)add(4,1);
+// Find the highest score and resolve ties using the existing Q10 rule.
+const high = Math.max(...scores);
+const ties = scores
+  .map((score, index) => score === high ? index : -1)
+  .filter(index => index >= 0);
 
-// 5: SELECTIVE SOCIALITE
-if(a[1]===3)add(5,1);
-if(a[3]===0||a[3]===2||a[3]===4||a[3]===5)add(5,2);
-if(a[7]===3)add(5,2);
-if(a[8]===3)add(5,1);
-if(a[9]===2||a[9]===3)add(5,1);
+const personality = ties[a[9] % ties.length];
 
-// 6: MENTAL TAB MINIMALIST
-if(a[0]===3)add(6,2);
-if(a[1]===1||a[1]===4||a[1]===5)add(6,2);
-if(a[2]===5)add(6,2);
-if(a[5]===1)add(6,2);
-if(a[6]===2||a[6]===3||a[6]===4)add(6,2);
-if(a[9]===5)add(6,1);
 
-// 7: MAIN CHARACTER ERA
-if(a[1]===0||a[1]===2)add(7,1);
-if(a[2]===0||a[2]===3)add(7,2);
-if(a[4]===5)add(7,2);
-if(a[5]===5)add(7,2);
-if(a[7]===1||a[7]===2)add(7,2);
-if(a[9]===4)add(7,1);
-
-const high=Math.max(...scores),ties=scores.map((v,i)=>v===high?i:-1).filter(i=>i>=0),personality=ties[a[9]%ties.length];
 const opening=[openingNames[personality],openingLines[personality].join(" ")],selectedStats=pickDistinct(statistics,3),selectedAchievements=pickDistinct(achievements,3);
 finalResults={opening:opening[0],openingLine:opening[1],personality:personalities[personality],award:awards[personality],stats:selectedStats,achievements:selectedAchievements,quote:questions[9].a[a[9]],forecast:forecasts[personality]};
 resultSlides=[
