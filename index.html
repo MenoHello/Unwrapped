@@ -235,7 +235,7 @@ main{width:min(100% - 36px,850px);margin:0 auto;flex:1;display:flex;align-items:
 <div class="hero">
 <p class="kicker">A year in review · 2026</p>
 <h1>2026 <span class="accent">UNWRAPPED</span><span style="font-size:.48em;letter-spacing:-.04em;display:block;margin-top:12px">BECAUSE WHAT EVEN WAS THAT?</span></h1>
-<p class="hero-copy">The highs. The lows. The "what was I thinking?" moments. And the things you somehow pulled off.<br><br>Ten questions will reveal your year-end personality, your very official (okay, not official) award, some questionable statistics, and your 2027 forecast.</p>
+<p class="hero-copy">The highs. The lows. The "what was I thinking?" moments. And the things you somehow pulled off.<br><br>Ten questions will reveal your year-end personality, your very official (okay, not so official) award, some questionable statistics, and your 2027 forecast.</p>
 <div class="hero-stamp">10 QUESTIONS<br>1 VERY YOU!<br>YEAR IN REVIEW</div>
 <div class="btn-row"><button class="btn" id="startBtn">Unwrap my year</button></div>
 <p class="note">No names. No sign-up. Just your year, with a little perspective.</p>
@@ -252,9 +252,10 @@ main{width:min(100% - 36px,850px);margin:0 auto;flex:1;display:flex;align-items:
 </section>
 <section class="screen" id="share">
 <div class="share-layout">
-<div class="share-copy"><p class="kicker">That's a wrap</p><h2>Your year. Your story. Unwrapped.</h2><p>Share your card + link with your friends.</p></div>
+<div class="share-copy"><p class="kicker">That's a wrap</p><h2>Your year. Your story. Unwrapped.</h2></div>
 <div class="share-card"><canvas id="shareCanvas" width="900" height="1400"></canvas></div>
 <div class="share-actions">
+
 <button class="btn" id="shareBtn" type="button">Share Unwrapped</button>
 
 
@@ -283,13 +284,13 @@ const questions=[
 {q:"What would you like your 2026 yearbook quote to be?",a:["Well, that was unexpected.","I did what I could with what I had.","Still fabulous. Slightly exhausted.","No regrets. A few questions.","Onward and preferably somewhere warm.","I came, I saw, I forgot why I walked in here."]}
 ];
 const openingNames=[
-"THE PLOT-TWIST EDITION",        // 0: PLOT TWIST CERTIFIED
-"THE NO-EXPLANATIONS EDITION",   // 1: BOUNDARY ARCHITECT
+"THE UNPLANNED-ROUTE EDITION",   // 0: PLOT TWIST CERTIFIED
+"THE NO-EXPLANATIONS EDITION",   // 1: BOUNDARY ARCHITECT (kept as-is)
 "THE IMPROVISED EDITION",        // 2: BEAUTIFULLY UNSCRIPTED
 "THE ENDURANCE EDITION",         // 3: STILL STANDING
 "THE DO-NOT-DISTURB EDITION",    // 4: LOW-BATTERY VIP
 "THE INNER-CIRCLE EDITION",      // 5: SELECTIVE SOCIALITE
-"THE OVERFLOWING-TABS EDITION",  // 6: MENTAL TAB MINIMALIST
+"THE OVERFLOWING-MIND EDITION",  // 6: MENTAL TAB MAXIMIST
 "THE NEW-CHAPTER EDITION"        // 7: MAIN CHARACTER ERA
 ];
 const openingLines=[
@@ -299,38 +300,38 @@ const openingLines=[
 ["YOU GOT KNOCKED OFF COURSE.","YOU FOUND YOUR WAY BACK."],            // 3: STILL STANDING
 ["YOUR ENERGY HAD TERMS AND CONDITIONS.","FAIR ENOUGH."],               // 4: LOW-BATTERY VIP
 ["CURATED GUEST LIST ONLY.","AND ZERO REGRETS."],                      // 5: SELECTIVE SOCIALITE
-["37 MENTAL TABS OPEN.","STILL MADE IT TO DECEMBER."],                 // 6: MENTAL TAB MINIMALIST
-["LESS WAITING FOR PERMISSION.","MORE MAKING THE CALL."]               // 7: MAIN CHARACTER ERA
+["BRAIN STORAGE: FULL.","STILL MADE IT TO DECEMBER."],                 // 6: MENTAL TAB MAXIMIST
+["A FEW QUESTIONABLE MOMENTS.","AN EXCELLENT ATTITUDE."]              // 7: MAIN CHARACTER ERA
 ];
 const personalities=[
 ["PLOT TWIST CERTIFIED","You had a plan. Then 2026 happened.","You adapted, improvised, and somehow turned an unexpected detour into a decent story."],
 ["BOUNDARY ARCHITECT","Your tolerance for nonsense has officially left the building.","You learned that not everything—or everyone—deserves your time, energy, or explanation."],
 ["BEAUTIFULLY UNSCRIPTED","Was there a master plan? Technically, no.","You embraced the improvised route, kept things interesting, and made it look effortless."],
-["STILL STANDING","You kept the plates spinning and your sanity mostly intact.","This year tested your endurance, and you answered by doing what you could with what you had."],
+["STILL STANDING","You outlasted every curveball and kept your footing.","This year tested your endurance, and you answered by doing what you could with what you had."],
 ["LOW-BATTERY VIP","Your social battery ran at 12%—and you stopped apologizing for it.","You protected your peace, skipped the 8 p.m. events, and embraced staying home without guilt."],
 ["SELECTIVE SOCIALITE","Your social calendar has a velvet rope. Not everyone makes the cut.","You enjoy good company, big laughs, and the right plans in small, carefully selected doses."],
-["MENTAL TAB MINIMALIST","Running on 37 open mental tabs and a vow to write things down.","You spent the year finding shortcuts, surviving brain fog, and wondering why you opened the fridge."],
-["MAIN CHARACTER ERA","Less waiting for permission, more making the call on your own terms.","You stopped waiting for the perfect time, cleared out old baggage, and set your sights ahead."]
+["MENTAL TAB MAXIMIST","Running on 37 open mental tabs and a vow to write things down.","You spent the year finding shortcuts, surviving brain fog, and wondering why you opened the fridge."],
+["MAIN CHARACTER ERA","You stopped waiting for the green light and took the lead.","You stopped waiting for the perfect time, cleared out old baggage, and set your sights ahead."]
 ];
 const awards=[
 ["THE WRONG-TURN-TO-RIGHT-PLACE AWARD","For making unexpected detours, questionable decisions, and last-minute pivots look like they were all part of the plan."], // 0: PLOT TWIST CERTIFIED
 ["THE GIVE-A-DAMN GRANDMASTER","Officially out of patience—and over-explaining—for things that simply do not deserve it."], // 1: BOUNDARY ARCHITECT
-["THE WILD-CARD TROPHY","For making it up as you went along—and somehow making it work."], // 2: BEAUTIFULLY UNSCRIPTED
+["THE WILD-CARD TROPHY","For turning last-minute pivots and spontaneous calls into surprisingly good outcomes."], // 2: BEAUTIFULLY UNSCRIPTED
 ["THE PROFESSIONAL PLATE SPINNER","Running on iced coffee and optimism. You adapted. You kept going."], // 3: STILL STANDING
-["THE LOW-BATTERY LEGEND","You discovered the beauty of protecting your energy and declining invitations without writing a dissertation."], // 4: LOW-BATTERY VIP
-["THE VELVET-ROPE CURATOR","Kept the guest list small, the laughs real, and the energy strictly for people who made the cut."], // 5: SELECTIVE SOCIALITE
-["MENTAL LOAD COMMANDER","Kept all 37 mental tabs open without crashing (mostly) and still remembered everyone's birthdays."], // 6: MENTAL TAB MINIMALIST
+["THE COUCH-CHAMPION TROPHY","You mastered the art of protecting your peace and declining invitations without writing a dissertation."], // 4: LOW-BATTERY VIP
+["THE INNER-CIRCLE FAVORITE","Showed up with great energy when the plans actually made sense—and politely skipped the rest."], // 5: SELECTIVE SOCIALITE
+["THE RABBIT-HOLE NAVIGATOR","Followed every curious thread, remembered everyone's birthdays, and still made it to the finish line."], // 6: MENTAL TAB MAXIMIST
 ["THE SPOTLIGHT STEALER","Stopped waiting for permission and started making yourself a priority."] // 7: MAIN CHARACTER ERA
 ];
 
 const forecasts=[
-["THE BEST IS STILL UNWRITTEN","There's plenty of story left to tell—and better plot twists ahead."], // 0: PLOT TWIST CERTIFIED
+["THE BEST SCENES ARE STILL AHEAD","There's plenty of story left to tell in 2027."], // 0: PLOT TWIST CERTIFIED
 ["78% CHANCE OF CHOOSING YOURSELF","The odds are looking good. The other 22% is still working on it."], // 1: BOUNDARY ARCHITECT
-["MORE SPONTANEOUS FUN. LESS OVERTHINKING.","Personal growth doesn't mean abandoning your improvised streak."], // 2: BEAUTIFULLY UNSCRIPTED
+["MORE SPONTANEOUS FUN. LESS OVERTHINKING.","Personal growth doesn't mean losing your spark."], // 2: BEAUTIFULLY UNSCRIPTED
 ["SUSPICIOUSLY ORGANIZED BY Q2, DELIGHTFULLY HUMAN BY Q4","A little more steady footing, a lot more comfort with imperfection."], // 3: STILL STANDING
 ["MASTERING THE ART OF THE STRATEGIC NAP","It's a non-negotiable."], // 4: LOW-BATTERY VIP
 ["MORE FUN. FEWER OBLIGATIONS.","A little more room for the things—and people—you actually enjoy."], // 5: SELECTIVE SOCIALITE
-["STILL OPENING 37 TABS, JUST CLOSING THEM FASTER","Fewer mental clutter loops and a stronger habit of writing things down."], // 6: MENTAL TAB MINIMALIST
+["STILL OPENING 37 TABS, JUST CLOSING THEM FASTER","Fewer mental clutter loops and a stronger habit of writing things down."], // 6: MENTAL TAB MAXIMIST
 ["THRIVING ON YOUR OWN TERMS—NO PERMISSION NEEDED","Your life. Your rules. Your timeline."] // 7: MAIN CHARACTER ERA
 ];
 
@@ -342,7 +343,7 @@ const statistics=[
 {value:"Low power",label:"SOCIAL BATTERY",group:"social"},
 {value:"7:00 PM",label:"LATEST ACCEPTABLE START TIME",group:"curfew"},
 {value:"90%",label:"GOOGLE DEPENDENCE",group:"google"},
-{value:"Pending...",label:"PERSONAL GROWTH",group:"growth"},
+{value:"Buffering...",label:"PERSONAL GROWTH",group:"growth"},
 {value:"Daily",label:"3 A.M. WAKEUPS",group:"wakeups"},
 {value:"12",label:"NIGHT-SWEAT SHEETS CHANGED",group:"sweats"},
 {value:"6 hours",label:"AVERAGE COMEBACK DELAY",group:"comeback"},
@@ -587,8 +588,8 @@ const fcDescLines=layoutLines(finalResults.forecast[1],"500 16.5px Poppins,Arial
 const fcH=Math.max(136,(fcTitleFit.lines.length*Math.round(fcTitleFit.size*1.18))+(fcDescLines.length*24)+74);
 
 const midY=fcY+fcH+20;
-const statItems=finalResults.stats.slice(0,2);
-const achItems=finalResults.achievements.slice(0,2);
+const statItems=finalResults.stats.slice(0,3);
+const achItems=finalResults.achievements.slice(0,3);
 
 const statHeights=statItems.map(st=>{
   const vFit=fitTitleFont(st.value,25,20,340,"900");
@@ -703,21 +704,23 @@ ctx.textAlign="left";
 }
 
 function getShareText(){
+  const awardTitle=(finalResults&&finalResults.award&&finalResults.award[0])
+    ?finalResults.award[0]
+    :"A VERY OFFICIAL AWARD";
   return {
     shareUrl:"https://www.menohello.com/unwrapped",
-    title:"MenoHello Unwrapped: Your 2026 Year in Review Quiz"
+    title:"MenoHello Unwrapped: Your 2026 Year in Review Quiz",
+    text:`2026 officially awarded me ${awardTitle}. Take 60 seconds to recap your year and claim your own award:`
   };
 }
 
 $("shareBtn").addEventListener("click",async()=>{
   drawShareCard();
-  const {shareUrl,title}=getShareText();
+  const {shareUrl,title,text}=getShareText();
 
-  // Open the native share sheet first. This lets the receiving app create
-  // its normal website preview from the page's Open Graph metadata.
   if(navigator.share){
     try{
-      await navigator.share({title,url:shareUrl});
+      await navigator.share({title,text,url:shareUrl});
       $("shareFeedback").textContent="Thanks for sharing MenoHello Unwrapped!";
       return;
     }catch(err){
@@ -728,16 +731,16 @@ $("shareBtn").addEventListener("click",async()=>{
     }
   }
 
-  // Clipboard is only a fallback when native sharing is unavailable.
+  const combinedText=`${text} ${shareUrl}`;
   try{
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      await navigator.clipboard.writeText(shareUrl);
-      $("shareFeedback").textContent="Quiz link copied! Paste it into your text app.";
+      await navigator.clipboard.writeText(combinedText);
+      $("shareFeedback").textContent="Share message and link copied! Paste it into your text app.";
     }else{
-      $("shareFeedback").textContent="Your browser doesn't support automatic sharing. Please copy the quiz link: "+shareUrl;
+      $("shareFeedback").textContent="Your browser doesn't support automatic sharing. Copy this: "+combinedText;
     }
   }catch(err){
-    $("shareFeedback").textContent="Unable to copy automatically. Please copy the quiz link: "+shareUrl;
+    $("shareFeedback").textContent="Unable to copy automatically. Copy this: "+combinedText;
   }
 });
 
