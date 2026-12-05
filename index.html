@@ -348,20 +348,63 @@ const forecasts=[
 ["THRIVING ON YOUR OWN TERMS—NO PERMISSION NEEDED","Your life. Your rules. Your timeline."] // 7: MAIN CHARACTER ERA
 ];
 
+const forecastsAlt=[
+["EXPECT AT LEAST ONE PLOT TWIST. YOU'LL HANDLE IT.","Surprises are coming in 2027, and you've already survived the tougher episodes."], // 0: PLOT TWIST CERTIFIED
+["100% CHANCE OF A WELL-PLACED NO","Fewer apologies, more peace, and no explanations required."], // 1: BOUNDARY ARCHITECT
+["ONE SPONTANEOUS YES WILL SURPRISE EVERYONE","The best moments of 2027 won't be on the calendar."], // 2: BEAUTIFULLY UNSCRIPTED
+["STEADY, WITH A CHANCE OF CELEBRATION","You've weathered a lot. Next year, the sunshine's for you."], // 3: STILL STANDING
+["FULLY CHARGED AT LEAST FOUR TIMES THIS YEAR","Rest isn't the reward. It's the plan."], // 4: LOW-BATTERY VIP
+["ONLY THE BEST INVITATIONS WILL BE ACCEPTED","Quality people, quality time, and a graceful early exit when needed."], // 5: SELECTIVE SOCIALITE
+["A BRILLIANT IDEA WILL ARRIVE. A STICKY NOTE WILL CATCH IT.","Fewer tabs, more follow-through, and the same great brain."], // 6: MENTAL TAB MAXIMALIST
+["NEW CHAPTER LOADING: STARRING YOU","The spotlight is yours, and you've earned every scene."] // 7: MAIN CHARACTER ERA
+];
+
+const forecastChoices=forecasts.map((f,i)=>[f,forecastsAlt[i]]);
+const getForecast=p=>forecastChoices[p][Math.floor(Math.random()*2)];
+  
 const statistics=[
 {value:"Retired",label:"GIVE-A-DAMN LEVEL",group:"give"},
-{value:"0.5 left",label:"BANDWIDTH REMAINING",group:"bandwidth"},
+{value:"0.5%",label:"BANDWIDTH REMAINING",group:"bandwidth"},
 {value:"2%",label:"PATIENCE REMAINING",group:"patience"},
-{value:"37",label:"MENTAL TABS OPEN",group:"tabs"},
+{value:"42",label:"MENTAL TABS OPEN",group:"tabs"},
 {value:"Low power",label:"SOCIAL BATTERY",group:"social"},
-{value:"7:00 PM",label:"LATEST ACCEPTABLE START TIME",group:"curfew"},
+{value:"7:00 PM",label:"LATEST ACCEPTABLE EVENT START TIME",group:"curfew"},
 {value:"90%",label:"GOOGLE DEPENDENCE",group:"google"},
 {value:"Buffering...",label:"PERSONAL GROWTH",group:"growth"},
 {value:"Daily",label:"3 A.M. WAKEUPS",group:"wakeups"},
 {value:"12",label:"NIGHT-SWEAT SHEETS CHANGED",group:"sweats"},
-{value:"6 hours",label:"AVERAGE COMEBACK DELAY",group:"comeback"},
+{value:"4.5 hours",label:"AVERAGE COMEBACK DELAY",group:"comeback"},
 {value:"47",label:"ROOMS ENTERED & FORGOTTEN WHY",group:"rooms"},
-{value:"42",label:"THINGS HELD WHILE LOOKING FOR THEM",group:"holding"}
+{value:"42",label:"THINGS HELD WHILE LOOKING FOR THEM",group:"holding"},
+{value:"Is it hot in here?",label:"MOST-USED PHRASE OF 2026",group:"phrase"},
+{value:"14",label:"BOUNDARIES INSTALLED",group:"boundaries"},
+{value:"Zero",label:"REGRETS ABOUT SAYING NO",group:"regrets"},
+{value:"+47%",label:"GAINED CONFIDENCE",group:"confidence"},
+{value:"212",label:"\"IS THIS NORMAL?\" SEARCHES",group:"normal"},
+{value:"9",label:"TIMES I SEARCHED FOR GLASSES ON MY HEAD",group:"glasses"},
+{value:"3",label:"FANS IN ONE BEDROOM",group:"fans"},
+{value:"101.2°",label:"AVERAGE INTERNAL TEMPERATURE",group:"forecast"},
+{value:"2 min",label:"MAXIMUM TIME FOR SMALL TALK",group:"smalltalk"},
+{value:"0%",label:"TOLERANCE FOR LOUD CHEWING",group:"chewing"},
+{value:"168",label:"TEXTS I MEANT TO ANSWER",group:"texts"},
+{value:"100%",label:"NAPS I'M NOT SORRY ABOUT",group:"naps"},
+{value:"1%",label:"FILTER REMAINING",group:"filter"},
+{value:"7", label:"TRAINS OF THOUGHT DERAILED PER DAY",group:"train"},
+{value:"63",label:"EYE ROLLS DEPLOYED",group:"eyeroll"},
+{value:"214",label:"UNREAD FAMILY GROUP CHAT MESSAGES",group:"groupchat"},
+{value:"38",label:"TIMES I REHEATED THE SAME COFFEE",group:"coffee"},
+{value:"0",label:"REMOTES FOUND ON THE FIRST TRY",group:"remote"},
+{value:"27 min",label:"TIME SPENT PICKING WHAT TO WATCH",group:"watch"},
+{value:"8:30 PM",label:"BEDTIME I'M PROUD OF",group:"bedtime"},
+{value:"89%",label:"MEETINGS THAT SHOULD'VE BEEN EMAILS",group:"meetings"},
+{value:"16 in",label:"MENU READING DISTANCE",group:"menu"},
+{value:"3",label:"PILLOWS REQUIRED FOR SLEEP",group:"pillows"},
+{value:"365",label:"DAYS OF HARD-EARNED WISDOM",group:"wiser"},
+{value:"27",label:"TIMES I SPOKE UP FOR MYSELF",group:"advocacy"},
+{value:"412",label:"PILLOW FLIPS TO THE COOL SIDE",group:"coolside"},
+{value:"13",label:"WORDS LOST MID-SENTENCE",group:"word"},
+{value:"58",label:"STICKY NOTES POWERING MY BRAIN",group:"stickynotes"},
+{value:"11 a.m.",label:"DAILY CAFFEINE CUTOFF",group:"caffeine"}
 ];
 
 const achievements=[
@@ -370,13 +413,31 @@ const achievements=[
 {text:"Left an event early and felt zero guilt about it.",group:"social"},
 {text:"Let a text sit unread until my nervous system recovered.",group:"social"},
 {text:"Successfully searched for something while actively holding it.",group:"mishaps"},
-{text:"Opened the fridge, forgot why, and stared inside out of respect.",group:"mishaps"},
+{text:"Made it through another year without reading the manual.",group:"endurance"},
 {text:"Thought of the perfect comeback six hours after the conversation ended.",group:"timing"},
 {text:"Kept dozens of mental tabs open and closed the wrong one.",group:"mental"},
 {text:"Turned a quick errand into an unplanned side quest.",group:"detours"},
 {text:"Substituted an ingredient mid-recipe and lived to tell the tale.",group:"improvising"},
 {text:"Started a project with pure vibes and zero instructions.",group:"improvising"},
-{text:"Made it through another year without reading the manual.",group:"endurance"}
+{text:"Told a story with great confidence and zero nouns.",group:"memory"},
+{text:"Negotiated with the blanket at 3 a.m. and lost three rounds.",group:"sleep"},
+{text:"Fell asleep sitting up and called it a strategic nap.",group:"sleep"},
+{text:"Located the cool side of the pillow in under a second.",group:"sleep"},
+{text:"Dressed in layers like an onion and used every single one.",group:"temperature"},
+{text:"Defended the thermostat like it was a family heirloom.",group:"temperature"},
+{text:"Opened a window in January and refused to explain.",group:"temperature"},
+{text:"Walked into a room with purpose and left with snacks.",group:"memory"},
+{text:"Hid the good snacks and remembered where.",group:"home"},
+{text:"Cleaned out one drawer and called it a full home renovation.",group:"home"},
+{text:"Booked the appointment and actually went.",group:"selfcare"},
+{text:"Put myself on the calendar and treated it like a meeting with the boss.",group:"selfcare"},
+{text:"Picked the comfortable shoes without a fight.",group:"selfcare"},
+{text:"Muted the meeting and finished a thought in peace.",group:"work"},
+{text:"Survived a meeting that should have been an email.",group:"work"},
+{text:"Wrote \"per my last email\" with grace and only a little glee.",group:"work"},
+{text:"Reset a password and remembered the new one for a full 24 hours.",group:"tech"},
+{text:"Let the small stuff stay small.",group:"wisdom"},
+{text:"Outlasted a fad, a rumor, and two diet trends.",group:"wisdom"}
 ];
 const $=id=>document.getElementById(id);
 let answers=Array(10).fill(null),sessionId="",resultSlides=[],slideIndex=0,currentQuestionIndex=0,finalResults={};
