@@ -53,10 +53,10 @@ main{width:min(100% - 36px,850px);margin:0 auto;flex:1;display:flex;align-items:
 .progress>span{height:100%;display:block;width:0;background:linear-gradient(90deg,var(--berry),var(--plum));transition:width .3s}
 .question h2{font-size:clamp(27px,5vw,43px);line-height:1.18;letter-spacing:-.045em;margin:0 0 28px;max-width:720px}
 .options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.option{background:rgba(255,255,255,.76);border:1px solid var(--line);border-radius:14px;padding:17px 18px;text-align:left;min-height:74px;display:flex;align-items:center;gap:14px;color:var(--ink);font-size:13px;line-height:1.5;cursor:pointer;transition:.18s}
+.option{background:rgba(255,255,255,.76);border:1px solid var(--line);border-radius:14px;padding:17px 18px;text-align:left;min-height:74px;display:flex;align-items:center;gap:14px;color:var(--ink);font-size:15px;line-height:1.5;cursor:pointer;transition:.18s}
 .option:hover{border-color:var(--berry);transform:translateY(-2px);background:white}
 .option.selected{border-color:var(--berry);background:var(--peach);box-shadow:0 0 0 1px var(--berry) inset}
-.option .letter{flex:0 0 27px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#f5ecea;color:var(--berry);font-size:10px;font-weight:800}
+.option .letter{flex:0 0 27px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#f5ecea;color:var(--berry);font-size:12px;font-weight:800}
 .option.selected .letter{background:var(--berry);color:white}
 .question-nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px}
 .text-btn{border:0;background:none;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;padding:10px 0}
@@ -272,56 +272,97 @@ main{width:min(100% - 36px,850px);margin:0 auto;flex:1;display:flex;align-items:
 const TRACKING_URL="https://script.google.com/macros/s/AKfycby0UywGcFi7AvK2fZ70A9JbIY0ER4QworJThL1I4LWMY9K6V4i0cwbpaUbMaWjuvSKU/exec";
 const questions=[
 {q:"What best describes how you navigated 2026?",a:["Had a plan. The universe had other ideas.","Made it up as I went along.","Somehow kept all the plates spinning.","Took the scenic route. Several times.","Honestly, I'm impressed I'm still here.","Navigated it like a corn maze—blindfolded, and hoping for the best."]},
-{q:"What did you spend an unreasonable amount of time doing this year?",a:["Scrolling on my phone.","Looking for something I just had in my hand.","Worrying about things that never happened.","Researching something I absolutely did not need to know.","Replaying conversations in my head.","Wondering what I walked into this room for."]},
-{q:"What did you Google most often?",a:["Is this normal?","How to do something I should already know.","What time does [insert business] close?","Symptoms I probably shouldn't have Googled.","Random facts that became temporarily essential.","Everything. Google knows me better than my family."]},
-{q:"What was your social battery like this year?",a:["Fully charged. I was everyone's favorite person.","Usually around 50%.","Depends who's asking.","12% and no charger.","Please text me. Don't call me.","I canceled plans and immediately felt better."]},
-{q:"What was your biggest win this year?",a:["I finally put myself first.","I did something that scared me.","I walked away from something that wasn't working.","I accomplished a long-standing goal.","I made it through a difficult season.","My biggest win was simply showing up."]},
-{q:"What are you leaving behind in 2026?",a:["People-pleasing.","Overthinking everything.","Saying yes when I mean no.","Unrealistic expectations.","Comparing myself to other people.","Absolutely nothing. I'm taking all my baggage with me."]},
-{q:"What did you officially run out of this year?",a:["Patience.","Energy.","FOMO.","Tolerance for nonsense.","Storage space on my phone.","Give-a-damn."]},
-{q:"What would you like more of in 2027?",a:["More fun, less responsibility.","More money, fewer problems.","Better health and more energy.","More adventures.","Protecting my peace.","Figure it out as I go."]},
+{q:"What did you spend an unreasonable amount of time doing this year?",a:["Looking in the mirror and wondering when I became my mother.","Looking for something I already had in my hand.","Looking at the same three streaming services and finding nothing to watch.","Finding the perfect response approximately six hours too late.","Calculating how long I could put something off before it became a problem.","Wondering what I walked into this room for."]},
+{q:"What did you Google most often?",a:["Is it too late to start over?","Can I substitute this ingredient, or am I ruining dinner?","How to get out of doing something I already agreed to.","What should I wear when I have nothing to wear?","How to politely tell someone to leave me alone.","Is there a way to make this easier?"]},
+{q:"What was your social battery like this year?",a:["I could talk to a stranger in a checkout line for 20 minutes.","I had a strict two-hour limit on being around people.","“Depends who's asking.”","“12% and no charger.”","I was the one making the plans—and occasionally regretting them.","I preferred my people in small, carefully selected doses."]},
+{q:"What was your biggest win this year?",a:["I stopped explaining myself to people who weren't listening.","I learned that not everything deserves my attention.","I made it look easier than it actually was.","I turned a complete mess into something that actually worked.","I got through the year without completely losing my mind.","I stopped waiting for the perfect time."]},
+{q:"What are you leaving behind in 2026?",a:["The idea that I can do it all.","The belief that I'll remember it without writing it down.","Saying yes when I mean no.","Feeling guilty about doing absolutely nothing.","Starting projects with absolutely no plan.","Clothes that might fit again someday."]},
+{q:"What did you officially run out of this year?",a:["The desire to attend an event that starts after 7 p.m.","The energy to be everyone's emergency contact.","Space on my phone, in my closet, and apparently in my brain.","The willingness to learn another new app.","The capacity to remember why I opened the refrigerator.","The belief that things will probably go according to plan."]},
+{q:"What would you like more of in 2027?",a:["Fewer things to worry about. Preferably zero.","More money, fewer problems.","More spontaneous fun. Less checking my calendar first.","More laughing until I can't breathe.","People who understand what I mean the first time.","Energy that lasts past lunchtime."]},
 {q:"If you could send one text message to your January 2026 self, what would it say?",a:["Buckle up.","Don't buy that.","You're going to be fine.","We need to talk.","Cancel those plans.","You have no idea what's coming."]},
-{q:"What would you like your 2026 yearbook quote to be?",a:["Well, that was unexpected.","I did what I could with what I had.","Still fabulous. Slightly exhausted.","No regrets. A few questions.","Onward and preferably somewhere warm.","To be continued..."]}
+{q:"What would you like your 2026 yearbook quote to be?",a:["Well, that was unexpected.","I did what I could with what I had.","Still fabulous. Slightly exhausted.","No regrets. A few questions.","Onward and preferably somewhere warm.","I came, I saw, I forgot why I walked in here."]}
 ];
-const openingNames=["THE YEAR OF THE UNEXPECTED","THE GREAT RESET EDITION","THE BEAUTIFULLY UNSCRIPTED EDITION","THE STAYING ON TRACK EDITION","THE LOW-POWER MODE EDITION","THE UNPLANNED ADVENTURE EDITION","THE SELF-PRIORITY EDITION","THE STILL-HERE-AND-FABULOUS EDITION"];
-const openingLines=[["WELL, THAT HAPPENED.","AND YOU HANDLED IT."],["LESS PEOPLE-PLEASING.","MORE DOING WHAT YOU WANT."],["2026 WAS A LOT.","AND YOU WERE A LOT TO HANDLE."],["YOU GOT KNOCKED OFF COURSE.","YOU FOUND YOUR WAY BACK."],["YOUR ENERGY HAD TERMS AND CONDITIONS.","FAIR ENOUGH."],["NO MAP. QUESTIONABLE DIRECTIONS.","YOU MADE IT A STORY."],["LESS WAITING FOR PERMISSION.","MORE MAKING THE CALL."],["A FEW QUESTIONABLE MOMENTS.","AN EXCELLENT ATTITUDE."]];
+const openingNames=[
+"THE PLOT-TWIST EDITION",        // 0: PLOT TWIST CERTIFIED
+"THE NO-EXPLANATIONS EDITION",   // 1: BOUNDARY ARCHITECT
+"THE IMPROVISED EDITION",        // 2: BEAUTIFULLY UNSCRIPTED
+"THE ENDURANCE EDITION",         // 3: STILL STANDING
+"THE DO-NOT-DISTURB EDITION",    // 4: LOW-BATTERY VIP
+"THE INNER-CIRCLE EDITION",      // 5: SELECTIVE SOCIALITE
+"THE OVERFLOWING-TABS EDITION",  // 6: MENTAL TAB MINIMALIST
+"THE NEW-CHAPTER EDITION"        // 7: MAIN CHARACTER ERA
+];
+const openingLines=[
+["WELL, THAT HAPPENED.","AND YOU HANDLED IT."],                         // 0: PLOT TWIST CERTIFIED
+["LESS PEOPLE-PLEASING.","MORE DOING WHAT YOU WANT."],                 // 1: BOUNDARY ARCHITECT
+["NO MAP. QUESTIONABLE DIRECTIONS.","YOU MADE IT A STORY."],           // 2: BEAUTIFULLY UNSCRIPTED
+["YOU GOT KNOCKED OFF COURSE.","YOU FOUND YOUR WAY BACK."],            // 3: STILL STANDING
+["YOUR ENERGY HAD TERMS AND CONDITIONS.","FAIR ENOUGH."],               // 4: LOW-BATTERY VIP
+["CURATED GUEST LIST ONLY.","AND ZERO REGRETS."],                      // 5: SELECTIVE SOCIALITE
+["37 MENTAL TABS OPEN.","STILL MADE IT TO DECEMBER."],                 // 6: MENTAL TAB MINIMALIST
+["LESS WAITING FOR PERMISSION.","MORE MAKING THE CALL."]               // 7: MAIN CHARACTER ERA
+];
 const personalities=[
-["THE PLOT TWIST PRO","You had a plan. Then 2026 happened.","You adapted, improvised, and somehow made it to the end of the year with a story to tell."],
-["THE BOUNDARY BOSS","Your tolerance for nonsense has left the building.","You learned that not everything deserves your time, energy, or response."],
-["THE BEAUTIFUL CHAOS","Was there a plan? Technically, yes.","You embraced the unexpected, lost a few things along the way, and kept things interesting."],
-["THE COMEBACK CLUB","You veered off course. You adapted. You kept going.","This year tested you, but it didn't get the last word."],
-["THE SELECTIVE SOCIALITE","Your social calendar has a screening process. Not everyone makes the guest list."],
-["THE MASTER OF THE DETOUR","You rarely got from A to B the way you expected. You changed course, figured things out as you went, and discovered that a few unexpected turns made for a pretty good story."],
-["THE UNBOTHERED ERA","Less explaining. More living.","You started caring a little less about what everyone else thought—and a lot more about what you wanted."],
-["THE UNSTOPPABLE QUEEN","A few questionable moments. An excellent attitude.","You found ways to enjoy the year, even when it didn't exactly cooperate."]
+["PLOT TWIST CERTIFIED","You had a plan. Then 2026 happened.","You adapted, improvised, and somehow turned an unexpected detour into a decent story."],
+["BOUNDARY ARCHITECT","Your tolerance for nonsense has officially left the building.","You learned that not everything—or everyone—deserves your time, energy, or explanation."],
+["BEAUTIFULLY UNSCRIPTED","Was there a master plan? Technically, no.","You embraced the improvised route, kept things interesting, and made it look effortless."],
+["STILL STANDING","You kept the plates spinning and your sanity mostly intact.","This year tested your endurance, and you answered by doing what you could with what you had."],
+["LOW-BATTERY VIP","Your social battery ran at 12%—and you stopped apologizing for it.","You protected your peace, skipped the 8 p.m. events, and embraced staying home without guilt."],
+["SELECTIVE SOCIALITE","Your social calendar has a velvet rope. Not everyone makes the cut.","You enjoy good company, big laughs, and the right plans in small, carefully selected doses."],
+["MENTAL TAB MINIMALIST","Running on 37 open mental tabs and a vow to write things down.","You spent the year finding shortcuts, surviving brain fog, and wondering why you opened the fridge."],
+["MAIN CHARACTER ERA","Less waiting for permission, more making the call on your own terms.","You stopped waiting for the perfect time, cleared out old baggage, and set your sights ahead."]
 ];
 const awards=[
-["THE BEAUTIFUL CHAOS CHAMPION","For making it up as you went along—and somehow making it work."],
-["THE PROFESSIONAL PLATE SPINNER","Running on iced coffee and optimism. You adapted. You kept going."],
-["MENTAL LOAD COMMANDER","Kept all 37 mental tabs open without crashing (mostly) and still remembered everyone's birthdays."],
-["THE MVP OF FIGURING IT OUT","Made the best of what you had, even when the year forgot to provide instructions."],
-["THE LOW-BATTERY LEGEND","Currently accepting texts, not phone calls.","You discovered the beauty of protecting your energy and declining invitations without writing a dissertation."],
-["THE WRONG-TURN-TO-RIGHT-PLACE AWARD","For making unexpected detours, questionable decisions, and last-minute pivots look like they were all part of the plan."],
-["THE GIVE-A-DAMN GRANDMASTER","Officially out of patience for things that simply do not deserve it."],
-["THE MAIN CHARACTER MVP","Stopped waiting for permission and started making yourself a priority."]
+["THE WRONG-TURN-TO-RIGHT-PLACE AWARD","For making unexpected detours, questionable decisions, and last-minute pivots look like they were all part of the plan."], // 0: PLOT TWIST CERTIFIED
+["THE GIVE-A-DAMN GRANDMASTER","Officially out of patience—and over-explaining—for things that simply do not deserve it."], // 1: BOUNDARY ARCHITECT
+["THE WILD-CARD TROPHY","For making it up as you went along—and somehow making it work."], // 2: BEAUTIFULLY UNSCRIPTED
+["THE PROFESSIONAL PLATE SPINNER","Running on iced coffee and optimism. You adapted. You kept going."], // 3: STILL STANDING
+["THE LOW-BATTERY LEGEND","You discovered the beauty of protecting your energy and declining invitations without writing a dissertation."], // 4: LOW-BATTERY VIP
+["THE VELVET-ROPE CURATOR","Kept the guest list small, the laughs real, and the energy strictly for people who made the cut."], // 5: SELECTIVE SOCIALITE
+["MENTAL LOAD COMMANDER","Kept all 37 mental tabs open without crashing (mostly) and still remembered everyone's birthdays."], // 6: MENTAL TAB MINIMALIST
+["THE SPOTLIGHT STEALER","Stopped waiting for permission and started making yourself a priority."] // 7: MAIN CHARACTER ERA
 ];
+
 const forecasts=[
-["MORE FUN. FEWER OBLIGATIONS.","A little more room for the things you actually enjoy."],
-["FEWER BROWSER TABS, FIRMER BOUNDARIES","Less mental clutter. More clarity about what deserves your attention."],
-["STILL OPENING 37 TABS, JUST CLOSING THEM FASTER","Personal growth doesn't mean abandoning your personality."],
-["SUSPICIOUSLY ORGANIZED BY Q2, DELIGHTFULLY HUMAN BY Q4","A little more organized, a lot more comfortable with imperfection."],
-["MASTERING THE ART OF THE STRATEGIC NAP","It's a non-negotiable."],
-["THE BEST IS STILL UNWRITTEN","There's plenty of story left to tell."],
-["78% CHANCE OF CHOOSING YOURSELF","The odds are looking good. The other 22% is still working on it."],
-["THRIVING ON YOUR OWN TERMS—NO PERMISSION NEEDED","Your life. Your rules. Your timeline."]
+["THE BEST IS STILL UNWRITTEN","There's plenty of story left to tell—and better plot twists ahead."], // 0: PLOT TWIST CERTIFIED
+["78% CHANCE OF CHOOSING YOURSELF","The odds are looking good. The other 22% is still working on it."], // 1: BOUNDARY ARCHITECT
+["MORE SPONTANEOUS FUN. LESS OVERTHINKING.","Personal growth doesn't mean abandoning your improvised streak."], // 2: BEAUTIFULLY UNSCRIPTED
+["SUSPICIOUSLY ORGANIZED BY Q2, DELIGHTFULLY HUMAN BY Q4","A little more steady footing, a lot more comfort with imperfection."], // 3: STILL STANDING
+["MASTERING THE ART OF THE STRATEGIC NAP","It's a non-negotiable."], // 4: LOW-BATTERY VIP
+["MORE FUN. FEWER OBLIGATIONS.","A little more room for the things—and people—you actually enjoy."], // 5: SELECTIVE SOCIALITE
+["STILL OPENING 37 TABS, JUST CLOSING THEM FASTER","Fewer mental clutter loops and a stronger habit of writing things down."], // 6: MENTAL TAB MINIMALIST
+["THRIVING ON YOUR OWN TERMS—NO PERMISSION NEEDED","Your life. Your rules. Your timeline."] // 7: MAIN CHARACTER ERA
 ];
+
 const statistics=[
-{value:"Retired",label:"GIVE-A-DAMN LEVEL",group:"give"},{value:"On vacation",label:"GIVE-A-DAMN LEVEL",group:"give"},{value:"0.5 remaining",label:"ZERO",group:"give"},
-{value:"Beyond measure",label:"PLOT TWISTS SURVIVED",group:"plot"},{value:"Low power mode",label:"SOCIAL BATTERY",group:"social"},{value:"Too many to count",label:"3 A.M. WAKEUPS",group:"wakeups"},{value:"12",label:"NIGHT-SWEAT SHEETS CHANGED",group:"sweats"},{value:"In progress (please hold)",label:"PERSONAL GROWTH",group:"growth"},{value:"Next of kin",label:"GOOGLE DEPENDENCE",group:"google"},
-{value:"2%",label:"PATIENCE REMAINING",group:"patience"},{value:"17%",label:"PATIENCE REMAINING",group:"patience"},{value:"46%",label:"PATIENCE REMAINING",group:"patience"},{value:"Surprisingly intact",label:"PATIENCE REMAINING",group:"patience"},
-{value:"37",label:"MENTAL TABS OPEN",group:"tabs"},{value:"86",label:"MENTAL TABS OPEN",group:"tabs"},{value:"Too many to count",label:"MENTAL TABS OPEN",group:"tabs"}
+{value:"Retired",label:"GIVE-A-DAMN LEVEL",group:"give"},
+{value:"0.5 left",label:"BANDWIDTH REMAINING",group:"bandwidth"},
+{value:"2%",label:"PATIENCE REMAINING",group:"patience"},
+{value:"37",label:"MENTAL TABS OPEN",group:"tabs"},
+{value:"Low power",label:"SOCIAL BATTERY",group:"social"},
+{value:"7:00 PM",label:"LATEST ACCEPTABLE START TIME",group:"curfew"},
+{value:"90%",label:"GOOGLE DEPENDENCE",group:"google"},
+{value:"Pending...",label:"PERSONAL GROWTH",group:"growth"},
+{value:"Daily",label:"3 A.M. WAKEUPS",group:"wakeups"},
+{value:"12",label:"NIGHT-SWEAT SHEETS CHANGED",group:"sweats"},
+{value:"6 hours",label:"AVERAGE COMEBACK DELAY",group:"comeback"},
+{value:"47",label:"ROOMS ENTERED & FORGOTTEN WHY",group:"rooms"},
+{value:"42",label:"THINGS HELD WHILE LOOKING FOR THEM",group:"holding"}
 ];
+
 const achievements=[
-{text:"100% committed to figuring it out eventually.",group:"adaptability"},{text:"12% social battery. 100% ready to go home.",group:"social"},{text:"Still showing up: undefeated.",group:"perseverance"},{text:"Kept 37 mental tabs open. Closed approximately 2.",group:"mental"},{text:"Successfully turned a minor inconvenience into a full research project.",group:"mental"},{text:"Achieved expert-level proficiency in looking for things already in hand.",group:"mishaps"},{text:"Maintained a 100% commitment to asking “Is this normal?”",group:"curiosity"},{text:"Made it through another year without a user manual.",group:"adaptability"},{text:"Demonstrated exceptional ability to cancel plans and feel immediately better.",group:"social"},{text:"Survived several situations that were not in the original itinerary.",group:"detours"},{text:"Continued functioning despite multiple low-battery warnings.",group:"energy"}
+{text:"Said no without writing a three-paragraph apology.",group:"boundaries"},
+{text:"Stopped explaining things to people committed to misunderstanding.",group:"boundaries"},
+{text:"Left an event early and felt zero guilt about it.",group:"social"},
+{text:"Let a text sit unread until my nervous system recovered.",group:"social"},
+{text:"Successfully searched for something while actively holding it.",group:"mishaps"},
+{text:"Opened the fridge, forgot why, and stared inside out of respect.",group:"mishaps"},
+{text:"Thought of the perfect comeback six hours after the conversation ended.",group:"timing"},
+{text:"Kept dozens of mental tabs open and closed the wrong one.",group:"mental"},
+{text:"Turned a quick errand into an unplanned side quest.",group:"detours"},
+{text:"Substituted an ingredient mid-recipe and lived to tell the tale.",group:"improvising"},
+{text:"Started a project with pure vibes and zero instructions.",group:"improvising"},
+{text:"Made it through another year without reading the manual.",group:"endurance"}
 ];
 const $=id=>document.getElementById(id);
 let answers=Array(10).fill(null),sessionId="",resultSlides=[],slideIndex=0,currentQuestionIndex=0,finalResults={};
@@ -339,14 +380,67 @@ return chosen;
 }
 function buildResults(){
 const a=answers,scores=Array(8).fill(1),add=(type,points)=>scores[type]+=points;
-if(a[0]===0||a[0]===3)add(0,2);if(a[8]===0||a[8]===5)add(0,1);if(a[1]===1)add(0,1);
-if(a[5]===0||a[5]===2)add(1,1);if(a[7]===4)add(1,1);if(a[6]===3||a[6]===5)add(1,1);if(a[4]===2)add(1,1);
-if(a[0]===1||a[0]===3||a[0]===5)add(2,2);if(a[1]===5||a[2]===4)add(2,1);if(a[8]===1||a[8]===5)add(2,1);
-if(a[0]===4)add(3,2);if(a[4]===4||a[4]===5)add(3,3);if(a[4]===2)add(3,1);if(a[8]===2)add(3,1);
-if(a[3]>=3)add(4,3);if(a[3]===2)add(4,1);if(a[6]===1)add(4,1);if(a[7]===0)add(4,1);
-if(a[0]===3||a[0]===5)add(5,2);if(a[1]===2||a[1]===4)add(5,1);if(a[2]===0||a[2]===3)add(5,1);if(a[8]===3)add(5,1);
-if(a[4]===0)add(6,2);if(a[5]===3||a[5]===4)add(6,2);if(a[7]===0||a[7]===3)add(6,2);
-if(a[9]>=2)add(7,2);if(a[3]===0)add(7,1);if(a[2]===4)add(7,1);if(a[8]===1)add(7,1);
+
+// 0: PLOT TWIST CERTIFIED
+if(a[0]===0)add(0,3);
+if(a[4]===3)add(0,2);
+if(a[6]===5)add(0,2);
+if(a[8]===0||a[8]===5)add(0,2);
+if(a[9]===0)add(0,1);
+
+// 1: BOUNDARY ARCHITECT
+if(a[2]===4)add(1,2);
+if(a[4]===0||a[4]===1)add(1,2);
+if(a[5]===2)add(1,2);
+if(a[6]===1)add(1,2);
+if(a[7]===4)add(1,1);
+
+// 2: BEAUTIFULLY UNSCRIPTED
+if(a[0]===1||a[0]===5)add(2,2);
+if(a[2]===1)add(2,2);
+if(a[4]===2)add(2,2);
+if(a[5]===4)add(2,2);
+if(a[8]===1)add(2,1);
+
+// 3: STILL STANDING
+if(a[0]===2||a[0]===4)add(3,2);
+if(a[4]===4)add(3,2);
+if(a[5]===0)add(3,2);
+if(a[7]===0)add(3,2);
+if(a[8]===2)add(3,1);
+if(a[9]===1)add(3,1);
+
+// 4: LOW-BATTERY VIP
+if(a[2]===2)add(4,2);
+if(a[3]===1||a[3]===3)add(4,2);
+if(a[5]===3)add(4,2);
+if(a[6]===0)add(4,2);
+if(a[7]===5)add(4,1);
+if(a[8]===4)add(4,1);
+
+// 5: SELECTIVE SOCIALITE
+if(a[1]===3)add(5,1);
+if(a[3]===0||a[3]===2||a[3]===4||a[3]===5)add(5,2);
+if(a[7]===3)add(5,2);
+if(a[8]===3)add(5,1);
+if(a[9]===2||a[9]===3)add(5,1);
+
+// 6: MENTAL TAB MINIMALIST
+if(a[0]===3)add(6,2);
+if(a[1]===1||a[1]===4||a[1]===5)add(6,2);
+if(a[2]===5)add(6,2);
+if(a[5]===1)add(6,2);
+if(a[6]===2||a[6]===3||a[6]===4)add(6,2);
+if(a[9]===5)add(6,1);
+
+// 7: MAIN CHARACTER ERA
+if(a[1]===0||a[1]===2)add(7,1);
+if(a[2]===0||a[2]===3)add(7,2);
+if(a[4]===5)add(7,2);
+if(a[5]===5)add(7,2);
+if(a[7]===1||a[7]===2)add(7,2);
+if(a[9]===4)add(7,1);
+
 const high=Math.max(...scores),ties=scores.map((v,i)=>v===high?i:-1).filter(i=>i>=0),personality=ties[a[9]%ties.length];
 const opening=[openingNames[personality],openingLines[personality].join(" ")],selectedStats=pickDistinct(statistics,3),selectedAchievements=pickDistinct(achievements,3);
 finalResults={opening:opening[0],openingLine:opening[1],personality:personalities[personality],award:awards[personality],stats:selectedStats,achievements:selectedAchievements,quote:questions[9].a[a[9]],forecast:forecasts[personality]};
