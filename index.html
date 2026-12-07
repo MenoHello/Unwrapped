@@ -543,11 +543,24 @@ function renderQuestion(i){currentQuestionIndex=i;const q=questions[i];$("questi
 $("startBtn").addEventListener("click",start);
 $("backBtn").addEventListener("click",()=>{if(currentQuestionIndex>0)renderQuestion(currentQuestionIndex-1);});
 $("nextBtn").addEventListener("click",()=>{if(answers[currentQuestionIndex]===null)return;if(currentQuestionIndex<9)renderQuestion(currentQuestionIndex+1);else buildResults();});
-function pickDistinct(items,count){
-const chosen=[],used=new Set();
-while(chosen.length<count){const available=items.filter(item=>!used.has(item.group));if(!available.length)break;const item=available[Math.floor(Math.random()*available.length)];chosen.push(item);used.add(item.group);}
-return chosen;
+
+
+function pickDistinct(items, count) {
+  // Get all unique group labels.
+  const groups = [...new Set(items.map(item => item.group))];
+
+  // Randomly select the requested number of different groups.
+  const selectedGroups = groups
+    .sort(() => Math.random() - 0.5)
+    .slice(0, count);
+
+  // Pick one random item from each selected group.
+  return selectedGroups.map(group => {
+    const groupItems = items.filter(item => item.group === group);
+    return groupItems[Math.floor(Math.random() * groupItems.length)];
+  });
 }
+
 function buildResults(){
 
 
@@ -579,14 +592,16 @@ const answerPersonalityMap = [
   [0, 3, 7, 2, 5, 6]  // Q10
 ];
 
-// Score Q1–Q8 only.
-for (let questionIndex = 0; questionIndex < 8; questionIndex++) {
+// Score Q1–Q9.
+for (let questionIndex = 0; questionIndex < 9; questionIndex++) {
   const answerIndex = a[questionIndex];
   const personality = answerPersonalityMap[questionIndex][answerIndex];
 
   // Skip answers mapped to null.
   if (personality === null) continue;
 
+  // Q1, Q6, Q7 and Q8 are worth 1.5 points.
+  // All other scored questions, including Q9, are worth 1 point.
   const weight = [0, 5, 6, 7].includes(questionIndex) ? 1.5 : 1;
 
   scores[personality] += weight;
