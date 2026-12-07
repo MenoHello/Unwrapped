@@ -284,17 +284,117 @@ main{width:min(100% - 36px,850px);margin:0 auto;flex:1;display:flex;align-items:
 (function(){
 "use strict";
 const TRACKING_URL="https://script.google.com/macros/s/AKfycby0UywGcFi7AvK2fZ70A9JbIY0ER4QworJThL1I4LWMY9K6V4i0cwbpaUbMaWjuvSKU/exec";
-const questions=[
-{q:"What best describes how you navigated 2026?",a:["Had a plan. The universe had other ideas.","Made it up as I went along.","Somehow kept all the plates spinning.","Took the scenic route. Several times.","Honestly, I'm impressed I'm still here.","Navigated it like a corn maze—blindfolded, and hoping for the best."]},
-{q:"What did you spend an unreasonable amount of time doing this year?",a:["Looking in the mirror and wondering when I became my mother.","Looking for something I already had in my hand.","Looking at the same three streaming services and finding nothing to watch.","Finding the perfect response approximately six hours too late.","Calculating how long I could put something off before it became a problem.","Wondering what I walked into this room for."]},
-{q:"What did you Google most often?",a:["Is it too late to start over?","Can I substitute this ingredient, or am I ruining dinner?","How to get out of doing something I already agreed to.","What should I wear when I have nothing to wear?","How to politely tell someone to leave me alone.","Is there a way to make this easier?"]},
-{q:"What was your social battery like this year?",a:["I could talk to a stranger in a checkout line for 20 minutes.","I had a strict two-hour limit on being around people.","“Depends who's asking.”","“12% and no charger.”","I was the one making the plans—and occasionally regretting them.","I preferred my people in small, carefully selected doses."]},
-{q:"What was your biggest win this year?",a:["I stopped explaining myself to people who weren't listening.","I learned that not everything deserves my attention.","I made it look easier than it actually was.","I turned a complete mess into something that actually worked.","I got through the year without completely losing my mind.","I stopped waiting for the perfect time."]},
-{q:"What are you leaving behind in 2026?",a:["The idea that I can do it all.","The belief that I'll remember it without writing it down.","Saying yes when I mean no.","Feeling guilty about doing absolutely nothing.","Starting projects with absolutely no plan.","Clothes that might fit again someday."]},
-{q:"What did you officially run out of this year?",a:["The desire to attend an event that starts after 7 p.m.","The energy to be everyone's emergency contact.","Space on my phone, in my closet, and apparently in my brain.","The willingness to learn another new app.","The capacity to remember why I opened the refrigerator.","The belief that things will probably go according to plan."]},
-{q:"What would you like more of in 2027?",a:["Fewer things to worry about. Preferably zero.","More money, fewer problems.","More spontaneous fun. Less checking my calendar first.","More laughing until I can't breathe.","People who understand what I mean the first time.","Energy that lasts past lunchtime."]},
-{q:"If you could send one text message to your January 2026 self, what would it say?",a:["Buckle up.","Don't buy that.","You're going to be fine.","We need to talk.","Cancel those plans.","You have no idea what's coming."]},
-{q:"What would you like your 2026 yearbook quote to be?",a:["Well, that was unexpected.","I did what I could with what I had.","Still fabulous. Slightly exhausted.","No regrets. A few questions.","Onward and preferably somewhere warm.","I came, I saw, I forgot why I walked in here."]}
+const questions = [
+  {
+    q: "What best describes how you navigated 2026?",
+    a: [
+      "Had a plan. The universe had other ideas.",
+      "Kept my circle close and my calendar under control.",
+      "Somehow kept all the plates spinning.",
+      "Protected my time, picked my battles, and stayed in my lane.",
+      "Honestly, I'm impressed I'm still here.",
+      "Navigated it like a corn maze—blindfolded, and hoping for the best."
+    ]
+  },
+  {
+    q: "What did you spend an unreasonable amount of time doing this year?",
+    a: [
+      "Looking in the mirror and wondering when I became my mother.",
+      "Looking for something I already had in my hand.",
+      "Looking at the same three streaming services and finding nothing to watch.",
+      "Finding the perfect response approximately six hours too late.",
+      "Calculating how long I could put something off before it became a problem.",
+      "Rehearsing how to say no without writing a five-paragraph explanation."
+    ]
+  },
+  {
+    q: "What did you Google most often?",
+    a: [
+      "Is it too late to start over?",
+      "Can I substitute this ingredient, or am I ruining dinner?",
+      "How to get out of doing something I already agreed to.",
+      "What should I wear when I have nothing to wear?",
+      "How to politely tell someone to leave me alone.",
+      "Is there a way to make this easier?"
+    ]
+  },
+  {
+    q: "If 2026 handed you a job title, what would it be?",
+    a: [
+      "Senior Energy Conservation Specialist",
+      "RSVP Risk Analyst",
+      "Chief Emergency Rerouting Officer",
+      "Chief No-Explanation Officer",
+      "Director of Making It Up As I Go",
+      "Executive Producer of My Own Life"
+    ]
+  },
+  {
+    q: "What was your biggest win this year?",
+    a: [
+      "I stopped explaining myself to people who weren't listening.",
+      "I learned that not everything deserves my attention.",
+      "I made it look easier than it actually was.",
+      "I turned a complete mess into something that actually worked.",
+      "I figured out that midlife could be a whole new kind of good.",
+      "I stopped waiting for the perfect time."
+    ]
+  },
+  {
+    q: "What are you leaving behind in 2026?",
+    a: [
+      "The idea that midlife has to look a certain way.",
+      "The belief that I'll remember it without writing it down.",
+      "Saying yes when I mean no.",
+      "Feeling guilty about doing absolutely nothing.",
+      "Starting projects with absolutely no plan.",
+      "Clothes that might fit again someday."
+    ]
+  },
+  {
+    q: "What did you officially run out of this year?",
+    a: [
+      "The desire to attend an event that starts after 7 p.m.",
+      "The desire to have everything under control.",
+      "Space on my phone, in my closet, and apparently in my brain.",
+      "The willingness to learn another new app.",
+      "The energy to stop fighting the changes and start figuring out what works for me.",
+      "The belief that things will probably go according to plan."
+    ]
+  },
+  {
+    q: "What would you like more of in 2027?",
+    a: [
+      "Fewer things to worry about. Preferably zero.",
+      "More money, fewer problems.",
+      "More spontaneous fun. Less checking my calendar first.",
+      "More laughing until I can't breathe.",
+      "People who understand what I mean the first time.",
+      "Energy that lasts past lunchtime."
+    ]
+  },
+  {
+    q: "If you could send one text message to your January 2026 self, what would it say?",
+    a: [
+      "Buckle up.",
+      "Turns out, you're going to surprise yourself.",
+      "You're going to be fine.",
+      "We need to talk.",
+      "Cancel those plans.",
+      "You have no idea what's coming."
+    ]
+  },
+  {
+    q: "What would you like your 2026 yearbook quote to be?",
+    a: [
+      "Well, that was unexpected.",
+      "I did what I could with what I had.",
+      "Still fabulous. Slightly exhausted.",
+      "No regrets. A few questions.",
+      "Onward and preferably somewhere warm.",
+      "I came, I saw, I forgot why I walked in here."
+    ]
+  }
 ];
 const openingNames=[
 "THE UNPLANNED-ROUTE EDITION",   // 0: PLOT TWIST CERTIFIED
@@ -455,8 +555,11 @@ return chosen;
 }
 function buildResults(){
 
+
 const a = answers;
-const scores = Array(8).fill(1);
+
+// Start every personality at zero points.
+const scores = Array(8).fill(0);
 
 // Personality indexes:
 // 0 = Plot Twist Certified
@@ -468,34 +571,67 @@ const scores = Array(8).fill(1);
 // 6 = Mental Tab Maximalist
 // 7 = Main Character Era
 
-// Each row represents a question.
-// Each number represents the personality assigned to that answer.
 const answerPersonalityMap = [
-  [0, 2, 3, 2, 3, 2], // Q1
-  [3, 6, 6, 5, 7, 6], // Q2
-  [0, 2, 1, 7, 1, 4], // Q3
-  [5, 5, 1, 4, 2, 5], // Q4
-  [1, 1, 3, 2, 3, 7], // Q5
-  [7, 6, 1, 7, 2, 3], // Q6
-  [5, 1, 6, 7, 6, 0], // Q7
-  [4, 4, 2, 7, 1, 4], // Q8
-  [0, 6, 3, 6, 0, 0], // Q9
+  [0, 5, 3, 1, 4, 2], // Q1
+  [3, 6, 1, 5, 4, 7], // Q2
+  [0, 2, 5, 7, 1, 4], // Q3
+  [4, 5, 0, 1, 2, 7], // Q4
+  [4, 6, 3, 2, 0, 5], // Q5
+  [7, 6, 1, 4, 2, 3], // Q6
+  [5, 2, 6, 7, 3, 0], // Q7
+  [6, 3, 2, 7, 1, 4], // Q8
+  [null, null, null, null, null, null], // Q9
   [0, 3, 7, 2, 5, 6]  // Q10
 ];
 
-// Award 2 points for each selected answer.
-a.forEach((answerIndex, questionIndex) => {
+// Score Q1–Q8 only.
+for (let questionIndex = 0; questionIndex < 8; questionIndex++) {
+  const answerIndex = a[questionIndex];
   const personality = answerPersonalityMap[questionIndex][answerIndex];
-  scores[personality] += 2;
-});
 
-// Find the highest score and resolve ties using the existing Q10 rule.
+  // Skip answers mapped to null.
+  if (personality === null) continue;
+
+  const weight = [0, 5, 6, 7].includes(questionIndex) ? 1.5 : 1;
+
+  scores[personality] += weight;
+}
+
+// Find the highest score.
 const high = Math.max(...scores);
+
 const ties = scores
   .map((score, index) => score === high ? index : -1)
   .filter(index => index >= 0);
 
-const personality = ties[a[9] % ties.length];
+// Determine the winning personality.
+let personality = null;
+
+if (ties.length === 1) {
+  personality = ties[0];
+} else {
+  // First tie-breaker: Q1.
+  const q1Personality = answerPersonalityMap[0][a[0]];
+
+  if (ties.includes(q1Personality)) {
+    personality = q1Personality;
+  } else {
+    // Second tie-breaker: Q9.
+    const q9Personality = answerPersonalityMap[8][a[8]];
+
+    if (q9Personality !== null && ties.includes(q9Personality)) {
+      personality = q9Personality;
+    } else {
+      // Third tie-breaker: Q10.
+      const q10Personality = answerPersonalityMap[9][a[9]];
+
+      if (ties.includes(q10Personality)) {
+        personality = q10Personality;
+      }
+    }
+  }
+}
+
 
 
 const opening=[openingNames[personality],openingLines[personality].join(" ")],selectedStats=pickDistinct(statistics,3),selectedAchievements=pickDistinct(achievements,3);
